@@ -1,6 +1,4 @@
 {
-  "buildCommand": null,
-  "outputDirectory": ".",
-  "framework": null,
-  "rewrites": []
+  "outputDirectory": "public",
+  "framework": null
 }
