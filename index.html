@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twin Ink Publications – Discover Stories Worth Remembering</title>
+  <meta name="description" content="Twin Ink Publications is a proudly Indian publishing house. Browse our bookstore, discover new releases, and publish your story with us.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/twinink.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <p>Free delivery on selected orders | Discover stories proudly published by Twin Ink Publications.</p>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+
+    <!-- Desktop Nav -->
+    <nav class="nav-main">
+      <div class="logo">
+        <div class="logo-icon">TI</div>
+        <div class="logo-text">Twin Ink<small>Publications</small></div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search by book title, author, language, or genre...">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="bookstore.html">Bookstore</a>
+        <a href="bookstore.html?sort=newest">New Releases</a>
+        <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+        <a href="bookstore.html">Genres</a>
+        <a href="#services">Publishing Services</a>
+        <a href="#about">About Us</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="account.html" title="Account"><i class="fa-solid fa-user"></i></a>
+        <a href="wishlist.html" title="Wishlist" data-wishlist-count><i class="fa-solid fa-heart"></i><span class="badge"></span></a>
+        <a href="cart.html" title="Cart" data-cart-count><i class="fa-solid fa-shopping-cart"></i><span class="badge"></span></a>
+      </div>
+
+      <a href="#services" class="btn-publish">Publish Your Book</a>
+    </nav>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+      <button class="hamburger-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="logo">
+        <div class="logo-icon">TI</div>
+        <div class="logo-text">Twin Ink<small>Publications</small></div>
+      </div>
+      <div class="mobile-header-actions">
+        <button class="search-toggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="account.html" aria-label="Account"><i class="fa-solid fa-user"></i></a>
+        <a href="cart.html" aria-label="Cart" data-cart-count><i class="fa-solid fa-shopping-cart"></i><span class="badge"></span></a>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="mobile-search">
+      <div class="search-bar">
+        <input type="text" placeholder="Search by book title, author, language, or genre...">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav-overlay"></div>
+    <div class="mobile-nav">
+      <div class="mobile-nav-header">
+        <div class="logo">
+          <div class="logo-icon">TI</div>
+          <div class="logo-text">Twin Ink<small>Publications</small></div>
+        </div>
+        <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <a href="index.html" class="active">Home</a>
+      <a href="bookstore.html">Bookstore</a>
+      <a href="bookstore.html?sort=newest">New Releases</a>
+      <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+      <a href="bookstore.html">Genres</a>
+      <a href="#services">Publishing Services</a>
+      <a href="#about">About Us</a>
+      <a href="account.html">My Account</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="#services" class="btn-publish">Publish Your Book</a>
+    </div>
+
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="section-tag">Literary Excellence Since 2024</span>
+        <h1>Discover Stories Worth <em>Remembering</em></h1>
+        <p>At Twin Ink Publications, we believe every story deserves to be told with integrity, passion, and craft. We are a proudly Indian publishing house dedicated to amplifying voices that inspire, challenge, and resonate. Explore our curated collection of books — from stirring poetry to powerful memoirs — and find your next unforgettable read.</p>
+        <div class="hero-buttons">
+          <a href="bookstore.html" class="btn btn-primary btn-lg">Explore Bookstore</a>
+          <a href="#services" class="btn btn-outline-gold btn-lg">Publish Your Book</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-book" style="--book-color:#1B2A4A;--delay:0s;"><div class="book-cover" style="background:#1B2A4A;">The Ink Remembers</div></div>
+        <div class="hero-book" style="--book-color:#C4883A;--delay:.15s;"><div class="book-cover" style="background:#C4883A;">Verses of Gold</div></div>
+        <div class="hero-book" style="--book-color:#5C3D2E;--delay:.3s;"><div class="book-cover" style="background:#5C3D2E;">Whispers in Hindi</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Browse Categories</span>
+        <h2 class="section-title">Explore Our Collection</h2>
+        <p>Find books that speak to your soul across our thoughtfully curated genres and languages.</p>
+      </div>
+      <div class="category-pills">
+        <a href="bookstore.html" class="category-pill active">All Books</a>
+        <a href="bookstore.html?sort=newest" class="category-pill">New Releases</a>
+        <a href="bookstore.html?sort=bestselling" class="category-pill">Best Sellers</a>
+        <a href="bookstore.html?lang=hindi" class="category-pill">Hindi Books</a>
+        <a href="bookstore.html?lang=english" class="category-pill">English Books</a>
+        <a href="bookstore.html?genre=poetry" class="category-pill">Poetry</a>
+        <a href="bookstore.html?genre=memoir" class="category-pill">Memoirs</a>
+        <a href="bookstore.html?genre=anthology" class="category-pill">Anthologies</a>
+        <a href="bookstore.html?genre=empowerment" class="category-pill">Women Empowerment</a>
+        <a href="bookstore.html?genre=short-stories" class="category-pill">Short Stories</a>
+        <a href="bookstore.html?genre=emotional-fiction" class="category-pill">Emotional Fiction</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newly Published Slider -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Fresh Off the Press</span>
+        <h2 class="section-title">Newly Published</h2>
+      </div>
+      <div class="product-slider-wrapper">
+        <button class="slider-nav slider-prev"><i class="fas fa-chevron-left"></i></button>
+        <div class="product-slider" id="slider-new-releases"></div>
+        <button class="slider-nav slider-next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Readers' Choices Slider -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Reader Favorites</span>
+        <h2 class="section-title">Readers' Choices</h2>
+      </div>
+      <div class="product-slider-wrapper">
+        <button class="slider-nav slider-prev"><i class="fas fa-chevron-left"></i></button>
+        <div class="product-slider" id="slider-readers-choices"></div>
+        <button class="slider-nav slider-next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Books That Inspire Slider -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Find Your Next Read</span>
+        <h2 class="section-title">Books That Inspire</h2>
+      </div>
+      <div class="product-slider-wrapper">
+        <button class="slider-nav slider-prev"><i class="fas fa-chevron-left"></i></button>
+        <div class="product-slider" id="slider-inspire"></div>
+        <button class="slider-nav slider-next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hindi Literature Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">हिंदी साहित्य</span>
+        <h2 class="section-title">Explore Hindi Literature</h2>
+      </div>
+      <div class="product-slider-wrapper">
+        <button class="slider-nav slider-prev"><i class="fas fa-chevron-left"></i></button>
+        <div class="product-slider" id="slider-hindi"></div>
+        <button class="slider-nav slider-next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Poetry & Anthologies Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Words That Move</span>
+        <h2 class="section-title">Poetry &amp; Anthologies</h2>
+      </div>
+      <div class="product-slider-wrapper">
+        <button class="slider-nav slider-prev"><i class="fas fa-chevron-left"></i></button>
+        <div class="product-slider" id="slider-poetry"></div>
+        <button class="slider-nav slider-next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publishing Services Section -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">For Authors</span>
+        <h2 class="section-title">Publishing Services</h2>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-file-lines"></i></div>
+          <h3>Manuscript Review</h3>
+          <p>Our experienced editors provide a comprehensive evaluation of your manuscript's structure, originality, and market potential.</p>
+          <a href="#services" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-pen-nib"></i></div>
+          <h3>Professional Editing</h3>
+          <p>From developmental editing to proofreading, we polish your manuscript to ensure clarity, flow, and professional quality.</p>
+          <a href="#services" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-palette"></i></div>
+          <h3>Cover Design</h3>
+          <p>Eye-catching, genre-appropriate cover designs crafted by talented artists to make your book stand out on any shelf.</p>
+          <a href="#services" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-hashtag"></i></div>
+          <h3>ISBN &amp; Publishing</h3>
+          <p>We handle all the technical details — ISBN registration, formatting, and print-on-demand setup for your book.</p>
+          <a href="#services" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>Distribution &amp; Marketing</h3>
+          <p>Your book will be available on major platforms including Amazon, Flipkart, and bookstores nationwide with our marketing support.</p>
+          <a href="#services" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-user-tie"></i></div>
+          <h3>Author Branding</h3>
+          <p>Build your author platform with our branding services — professional author profiles, social media strategy, and launch planning.</p>
+          <a href="#services" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+      </div>
+
+      <div class="services-cta">
+        <h3>Ready to Publish Your Story?</h3>
+        <a href="mailto:publish@twinink.in" class="btn btn-primary btn-lg">Get Started Today</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Twin Ink Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <span class="section-tag">About Twin Ink Publications</span>
+          <h2 class="section-title">A Literary Ecosystem Rooted in Purpose</h2>
+          <p>Twin Ink Publications was born from a simple conviction: extraordinary stories exist everywhere, but not every voice finds its stage. We built this publishing house to be that stage — a place where emerging and established authors alike can bring their work to the world with dignity and professional support.</p>
+          <p>Rooted in India's rich literary traditions yet reaching across borders, we publish in both Hindi and English, celebrating the plurality of expression that defines our nation. Every book we release is a partnership, every author a collaborator in our shared mission to elevate meaningful literature.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Books Published</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Authors</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">10,000+</div>
+            <div class="stat-label">Readers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Languages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-col footer-brand">
+          <div class="logo">
+            <div class="logo-icon">TI</div>
+            <div class="logo-text">Twin Ink<small>Publications</small></div>
+          </div>
+          <p>A proudly Indian publishing house dedicated to amplifying meaningful stories across languages and genres.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com/twininkpublications" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com/twininkpublications" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://twitter.com/twininkpub" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://linkedin.com/company/twininkpublications" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="bookstore.html">Bookstore</a></li>
+            <li><a href="bookstore.html?sort=newest">New Releases</a></li>
+            <li><a href="bookstore.html?sort=bestselling">Best Sellers</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="cart.html">Your Cart</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="mailto:support@twinink.in">Contact Us</a></li>
+            <li><a href="mailto:support@twinink.in">Shipping &amp; Returns</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Publishing</h4>
+          <ul>
+            <li><a href="#services">Publishing Services</a></li>
+            <li><a href="mailto:publish@twinink.in">Submit Your Manuscript</a></li>
+            <li><a href="#services">Author Guidelines</a></li>
+            <li><a href="mailto:publish@twinink.in">Partner With Us</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Twin Ink Publications. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/twinink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      TwinInk.init();
+
+      function renderSlider(containerId, books) {
+        var container = document.getElementById(containerId);
+        if (!container || !books || books.length === 0) return;
+        var html = '';
+        books.forEach(function(book) {
+          html += '<div style="min-width:260px;max-width:260px;flex-shrink:0">' + TwinInk.createBookCard(book) + '</div>';
+        });
+        container.innerHTML = html;
+      }
+
+      var newReleases = TwinInk.getBooksByCategory('New Releases');
+      renderSlider('slider-new-releases', newReleases);
+
+      var readersChoices = TwinInk.books.slice().sort(function(a, b) {
+        return (b.rating * b.reviews) - (a.rating * a.reviews);
+      }).slice(0, 10);
+      renderSlider('slider-readers-choices', readersChoices);
+
+      var bestsellers = TwinInk.getBooksByCategory('Best Sellers');
+      renderSlider('slider-inspire', bestsellers);
+
+      var hindiBooks = TwinInk.books.filter(function(b) {
+        return b.language === 'Hindi';
+      });
+      renderSlider('slider-hindi', hindiBooks);
+
+      var poetryBooks = TwinInk.books.filter(function(b) {
+        return b.genre === 'Poetry' || b.genre === 'Anthology';
+      });
+      renderSlider('slider-poetry', poetryBooks);
+    });
+  </script>
+
+</body>
+</html>

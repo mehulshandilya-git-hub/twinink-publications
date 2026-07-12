@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Book Cart | Twin Ink Publications</title>
+  <link rel="stylesheet" href="css/twinink.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    Free delivery on selected orders | Discover stories proudly published by <span>Twin Ink Publications</span>.
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fas fa-feather-pointed"></i></span>
+        <span class="logo-text">Twin Ink</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="bookstore.html" class="nav-link">Books</a>
+        <a href="wishlist.html" class="nav-link">Wishlist</a>
+      </nav>
+
+      <div class="header-search" id="header-search">
+        <input type="text" placeholder="Search books, authors..." id="search-input">
+        <button class="search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+      </div>
+
+      <div class="header-actions">
+        <a href="wishlist.html" class="action-btn" aria-label="Wishlist">
+          <i class="fas fa-heart"></i>
+          <span class="badge" id="wishlist-count">0</span>
+        </a>
+        <a href="cart.html" class="action-btn active" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cart-count">0</span>
+        </a>
+        <button class="action-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header" id="mobile-header">
+      <div class="mobile-header-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><i class="fas fa-feather-pointed"></i></span>
+          <span class="logo-text">Twin Ink</span>
+        </a>
+        <div class="header-actions">
+          <a href="wishlist.html" class="action-btn" aria-label="Wishlist">
+            <i class="fas fa-heart"></i>
+            <span class="badge" id="wishlist-count-mobile">0</span>
+          </a>
+          <a href="cart.html" class="action-btn active" aria-label="Cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="badge" id="cart-count-mobile">0</span>
+          </a>
+          <button class="action-btn mobile-menu-toggle" id="mobile-menu-toggle-btn" aria-label="Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <div class="header-search mobile">
+        <input type="text" placeholder="Search books, authors..." id="mobile-search-input">
+        <button class="search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+      <nav class="mobile-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="bookstore.html" class="nav-link">Books</a>
+        <a href="wishlist.html" class="nav-link">Wishlist</a>
+        <a href="cart.html" class="nav-link active">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Page Heading -->
+      <div class="page-heading">
+        <h1><i class="fas fa-shopping-cart"></i> Your Book Cart</h1>
+        <p class="item-count" id="item-count">0 items in your cart</p>
+      </div>
+
+      <!-- Cart Grid -->
+      <div class="cart-grid">
+
+        <!-- Left: Cart Items -->
+        <div class="cart-items" id="cart-items">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Right: Order Summary -->
+        <div class="cart-summary" id="cart-summary">
+          <h2>Order Summary</h2>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">₹0.00</span>
+          </div>
+
+          <div class="summary-row discount">
+            <span>Book Discount</span>
+            <span id="summary-discount">-₹0.00</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Delivery Charges</span>
+            <span id="summary-delivery">₹0.00</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Taxes</span>
+            <span id="summary-taxes">₹0.00</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="summary-total">₹0.00</span>
+          </div>
+
+          <div class="coupon-field">
+            <input type="text" placeholder="Enter coupon code" id="coupon-input">
+            <button class="btn btn-secondary" id="coupon-apply-btn">Apply Coupon</button>
+            <p class="coupon-message" id="coupon-message"></p>
+          </div>
+
+          <a href="checkout.html" class="btn btn-primary btn-block btn-lg" id="checkout-btn">
+            Proceed to Checkout <i class="fas fa-arrow-right"></i>
+          </a>
+
+          <p class="trust-message">
+            <i class="fas fa-lock"></i> Secure checkout and reliable delivery.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <span class="logo-icon"><i class="fas fa-feather-pointed"></i></span>
+          <span class="logo-text">Twin Ink Publications</span>
+        </div>
+        <p>Curating stories that inspire, educate, and transform. Your next great read starts here.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <a href="bookstore.html">Browse Books</a>
+        <a href="index.html">Home</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h3>Help</h3>
+        <a href="#">Shipping Info</a>
+        <a href="#">Returns & Refunds</a>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQs</a>
+      </div>
+      <div class="footer-col">
+        <h3>Connect With Us</h3>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Twin Ink Publications. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/twinink.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      function getState() {
+        return (typeof TwinInk !== 'undefined' && TwinInk.state) ? TwinInk.state : { cart: [], wishlist: [], savedForLater: [] };
+      }
+      function setState(s) {
+        if (typeof TwinInk !== 'undefined') {
+          TwinInk.state.cart = s.cart || [];
+          TwinInk.state.wishlist = s.wishlist || [];
+          TwinInk.state.savedForLater = s.savedForLater || [];
+          if (typeof TwinInk.persist === 'function') TwinInk.persist();
+        }
+      }
+      function formatPrice(n) {
+        return '\u20B9' + Number(n).toFixed(2);
+      }
+      function getDelivery(subtotal) {
+        if (subtotal === 0) return { charge: 0, label: '₹0.00' };
+        if (subtotal >= 499) return { charge: 0, label: 'Free' };
+        return { charge: 49, label: '₹49.00' };
+      }
+
+      function updateBadges() {
+        var s = getState();
+        var cartLen = s.cart.length;
+        var wishLen = s.wishlist.length;
+        document.querySelectorAll('#cart-count, #cart-count-mobile').forEach(function (b) { b.textContent = cartLen; });
+        document.querySelectorAll('#wishlist-count, #wishlist-count-mobile').forEach(function (b) { b.textContent = wishLen; });
+      }
+
+      function render() {
+        var s = getState();
+        var items = s.cart;
+        var container = document.getElementById('cart-items');
+        var summaryEl = document.getElementById('cart-summary');
+        var itemCountEl = document.getElementById('item-count');
+
+        var totalItems = items.reduce(function (a, b) { return a + (b.quantity || 1); }, 0);
+        itemCountEl.textContent = totalItems + ' item' + (totalItems !== 1 ? 's' : '') + ' in your cart';
+
+        if (!items || items.length === 0) {
+          container.innerHTML =
+            '<div class="cart-empty">' +
+              '<div class="empty-icon"><i class="fas fa-book-open"></i></div>' +
+              '<h2>Your cart is waiting for a great story.</h2>' +
+              '<p>Looks like you haven\'t added any books yet. Discover our collection and find your next favorite read.</p>' +
+              '<a href="bookstore.html" class="btn btn-primary btn-lg"><i class="fas fa-book"></i> Explore Books</a>' +
+            '</div>';
+          summaryEl.style.display = 'none';
+          updateBadges();
+          return;
+        }
+
+        summaryEl.style.display = '';
+
+        var html = '';
+        items.forEach(function (item, i) {
+          var coverColor = item.coverColor || '#6C5CE7';
+          var price = Number(item.price) || 0;
+          var qty = Number(item.quantity) || 1;
+          var lineTotal = price * qty;
+          var originalPrice = Number(item.originalPrice) || price;
+          var discount = (originalPrice - price) * qty;
+          html +=
+            '<div class="cart-item" data-index="' + i + '">' +
+              '<div class="cart-item-left">' +
+                '<a href="' + (item.link || 'book.html?id=' + (item.id || i)) + '" class="book-3d" style="--coverColor:' + coverColor + ';">' +
+                  '<div class="book-cover" style="background: linear-gradient(135deg, ' + coverColor + ', ' + coverColor + 'dd);">' +
+                    '<span class="cover-title">' + (item.title || 'Book') + '</span>' +
+                  '</div>' +
+                '</a>' +
+              '</div>' +
+              '<div class="cart-item-right">' +
+                '<div class="cart-item-info">' +
+                  '<h3 class="cart-item-title"><a href="' + (item.link || 'book.html?id=' + (item.id || i)) + '">' + (item.title || 'Untitled') + '</a></h3>' +
+                  '<p class="cart-item-author">by ' + (item.author || 'Unknown Author') + '</p>' +
+                  '<p class="cart-item-format"><i class="fas fa-book"></i> ' + (item.format || 'Paperback') + '</p>' +
+                  '<div class="cart-item-pricing">' +
+                    '<span class="cart-item-price">' + formatPrice(lineTotal) + '</span>' +
+                    (discount > 0 ? '<span class="cart-item-original-price"><s>' + formatPrice(originalPrice * qty) + '</s></span><span class="cart-item-savings">You save ' + formatPrice(discount) + '</span>' : '') +
+                  '</div>' +
+                  '<p class="cart-item-availability"><i class="fas fa-check-circle"></i> In Stock</p>' +
+                  '<p class="cart-item-delivery"><i class="fas fa-shipping-fast"></i> Estimated delivery: 5-7 business days</p>' +
+                '</div>' +
+                '<div class="cart-item-controls">' +
+                  '<div class="cart-item-left-actions">' +
+                    '<div class="qty-selector">' +
+                      '<button class="qty-btn qty-dec" data-index="' + i + '" aria-label="Decrease quantity">-</button>' +
+                      '<span class="qty-value" id="qty-' + i + '">' + qty + '</span>' +
+                      '<button class="qty-btn qty-inc" data-index="' + i + '" aria-label="Increase quantity">+</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="cart-item-right-actions">' +
+                    '<button class="action-link save-later" data-index="' + i + '"><i class="fas fa-bookmark"></i> Save for Later</button>' +
+                    '<button class="action-link move-wishlist" data-index="' + i + '"><i class="fas fa-heart"></i> Move to Wishlist</button>' +
+                    '<button class="action-link remove-item" data-index="' + i + '"><i class="fas fa-trash-alt"></i> Remove</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        });
+        container.innerHTML = html;
+        recalc();
+        updateBadges();
+      }
+
+      function recalc() {
+        var s = getState();
+        var items = s.cart;
+        var subtotal = 0;
+        var totalDiscount = 0;
+
+        items.forEach(function (item) {
+          var qty = Number(item.quantity) || 1;
+          var price = Number(item.price) || 0;
+          var original = Number(item.originalPrice) || price;
+          subtotal += original * qty;
+          totalDiscount += (original - price) * qty;
+        });
+
+        var afterDiscount = subtotal - totalDiscount;
+        var delivery = getDelivery(afterDiscount);
+        var taxes = Math.round(afterDiscount * 0.05 * 100) / 100;
+        var total = afterDiscount + delivery.charge + taxes;
+
+        document.getElementById('summary-subtotal').textContent = formatPrice(subtotal);
+        document.getElementById('summary-discount').textContent = '-' + formatPrice(totalDiscount);
+        document.getElementById('summary-delivery').textContent = delivery.label;
+        document.getElementById('summary-taxes').textContent = formatPrice(taxes);
+        document.getElementById('summary-total').textContent = formatPrice(total);
+      }
+
+      /* Event delegation */
+      document.getElementById('cart-items').addEventListener('click', function (e) {
+        var s = getState();
+        var target = e.target.closest('[data-index]');
+        if (!target) return;
+        var idx = parseInt(target.getAttribute('data-index'), 10);
+
+        if (target.classList.contains('qty-inc')) {
+          if (s.cart[idx]) {
+            s.cart[idx].quantity = (Number(s.cart[idx].quantity) || 1) + 1;
+            setState(s);
+            render();
+          }
+        } else if (target.classList.contains('qty-dec')) {
+          if (s.cart[idx] && (Number(s.cart[idx].quantity) || 1) > 1) {
+            s.cart[idx].quantity = (Number(s.cart[idx].quantity) || 1) - 1;
+            setState(s);
+            render();
+          }
+        } else if (target.classList.contains('remove-item')) {
+          s.cart.splice(idx, 1);
+          setState(s);
+          render();
+        } else if (target.classList.contains('save-later')) {
+          var item = s.cart.splice(idx, 1)[0];
+          if (item) {
+            s.savedForLater = s.savedForLater || [];
+            item.quantity = item.quantity || 1;
+            s.savedForLater.push(item);
+            setState(s);
+            render();
+          }
+        } else if (target.classList.contains('move-wishlist')) {
+          var item = s.cart.splice(idx, 1)[0];
+          if (item) {
+            s.wishlist = s.wishlist || [];
+            s.wishlist.push(item);
+            setState(s);
+            render();
+          }
+        }
+      });
+
+      /* Coupon */
+      document.getElementById('coupon-apply-btn').addEventListener('click', function () {
+        var input = document.getElementById('coupon-input');
+        var msg = document.getElementById('coupon-message');
+        var code = (input.value || '').trim().toUpperCase();
+        if (code === '' || code === 'READMORE') {
+          msg.textContent = 'Coupon applied! 10% discount';
+          msg.className = 'coupon-message success';
+          var s = getState();
+          if (s.cart && s.cart.length > 0) {
+            s.cart = s.cart.map(function (item) {
+              var orig = Number(item.originalPrice) || Number(item.price);
+              item.originalPrice = orig;
+              item.price = Math.round(orig * 0.9 * 100) / 100;
+              return item;
+            });
+            setState(s);
+            render();
+          }
+        } else {
+          msg.textContent = 'Invalid coupon code. Try READMORE.';
+          msg.className = 'coupon-message error';
+        }
+      });
+
+      /* Proceed to Checkout */
+      document.getElementById('checkout-btn').addEventListener('click', function (e) {
+        var s = getState();
+        if (!s.cart || s.cart.length === 0) {
+          e.preventDefault();
+          alert('Your cart is empty. Add some books before checking out!');
+        }
+      });
+
+      /* Init & render */
+      if (typeof TwinInk !== 'undefined' && typeof TwinInk.init === 'function') {
+        TwinInk.init();
+      }
+      render();
+      updateBadges();
+    });
+  </script>
+</body>
+</html>

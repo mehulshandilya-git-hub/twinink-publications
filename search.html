@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Books | Twin Ink Publications</title>
+  <link rel="stylesheet" href="css/twinink.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="announcement-bar">
+    Free delivery on selected orders | Discover stories proudly published by <span>Twin Ink Publications</span>.
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-main">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">TI</div>
+          <div class="logo-text">Twin Ink<small>Publications</small></div>
+        </a>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search by book title, author, language, or genre..." autocomplete="off">
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+          <div class="search-suggestions" id="searchSuggestions"></div>
+        </div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="bookstore.html">Bookstore</a>
+          <a href="bookstore.html?sort=newest">New Releases</a>
+          <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+          <a href="bookstore.html">Genres</a>
+          <a href="index.html#services">Publishing Services</a>
+          <a href="index.html#about">About Us</a>
+        </div>
+        <div class="nav-actions">
+          <a href="account.html" class="nav-action-btn"><i class="fas fa-user"></i></a>
+          <a href="wishlist.html" class="nav-action-btn"><i class="fas fa-heart"></i><span class="badge" data-wishlist-count></span></a>
+          <a href="cart.html" class="nav-action-btn"><i class="fas fa-shopping-bag"></i><span class="badge" data-cart-count></span></a>
+          <a href="index.html#services" class="btn-publish">Publish Your Book</a>
+        </div>
+      </nav>
+      <div class="mobile-header">
+        <button class="hamburger"><i class="fas fa-bars"></i></button>
+        <a href="index.html" class="logo">
+          <div class="logo-icon">TI</div>
+          <div class="logo-text">Twin Ink<small>Publications</small></div>
+        </a>
+        <div class="mobile-actions">
+          <a href="account.html" class="nav-action-btn"><i class="fas fa-user"></i></a>
+          <a href="cart.html" class="nav-action-btn"><i class="fas fa-shopping-bag"></i><span class="badge" data-cart-count></span></a>
+        </div>
+      </div>
+      <div class="mobile-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search books, authors, genres..." class="mobile-search-input">
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-overlay"></div>
+  <div class="mobile-nav">
+    <div class="mobile-nav-header">
+      <div class="logo"><div class="logo-icon">TI</div><div class="logo-text">Twin Ink<small>Publications</small></div></div>
+      <button class="mobile-nav-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="bookstore.html">Bookstore</a>
+      <a href="bookstore.html?sort=newest">New Releases</a>
+      <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+      <a href="index.html#services">Publishing Services</a>
+      <a href="index.html#about">About Us</a>
+      <a href="account.html">My Account</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="cart.html">Cart</a>
+      <a href="index.html#services" class="btn-publish-mobile">Publish Your Book</a>
+    </div>
+  </div>
+
+  <section class="search-hero">
+    <div class="container">
+      <h1>Find Your Perfect Book</h1>
+      <div class="search-bar" style="max-width:640px;margin:0 auto">
+        <input type="text" id="heroSearch" placeholder="Search books, authors, genres, languages..." autocomplete="off" style="background:var(--white)">
+        <button class="search-btn" onclick="performSearch()"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="search-tags" id="trendingTags">
+        <span class="search-tag" data-query="Hindi Poetry">Hindi Poetry</span>
+        <span class="search-tag" data-query="Women Empowerment">Women Empowerment</span>
+        <span class="search-tag" data-query="Memoirs">Memoirs</span>
+        <span class="search-tag" data-query="Anthologies">Anthologies</span>
+        <span class="search-tag" data-query="New Releases">New Releases</span>
+        <span class="search-tag" data-query="Best Sellers">Best Sellers</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="recentSearches" style="display:none">
+    <div class="container">
+      <h2 style="font-family:var(--font-display);font-size:22px;color:var(--ink-blue);margin-bottom:20px">Recent Searches</h2>
+      <div id="recentList" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+    </div>
+  </section>
+
+  <section class="section" id="searchResults" style="display:none">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:24px;color:var(--ink-blue)" id="resultsTitle"></h2>
+          <p style="font-size:14px;color:var(--text-muted)" id="resultsCount"></p>
+        </div>
+        <select class="sort-select" id="sortResults">
+          <option value="relevance">Relevance</option>
+          <option value="newest">Newest</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+      </div>
+      <div class="product-grid" id="resultsGrid"></div>
+    </div>
+  </section>
+
+  <section class="search-no-results" id="noResults" style="display:none">
+    <div class="container">
+      <div style="font-size:80px;color:var(--border-light);margin-bottom:24px"><i class="fas fa-book-open"></i></div>
+      <h2>We couldn't find that book.</h2>
+      <p style="color:var(--text-muted);margin-bottom:32px;font-size:16px">Try another title, author, genre, or keyword.</p>
+      <a href="bookstore.html" class="btn btn-primary btn-lg">Explore All Books</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom:16px">
+            <div class="logo-icon">TI</div>
+            <div class="logo-text">Twin Ink<small>Publications</small></div>
+          </div>
+          <p>A complete literary ecosystem where stories are written, professionally published, discovered, purchased, and remembered.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="bookstore.html">Browse Books</a>
+          <a href="bookstore.html?sort=newest">New Releases</a>
+          <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+          <a href="index.html#services">Publishing Services</a>
+          <a href="index.html#about">About Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <a href="account.html">My Account</a>
+          <a href="cart.html">Shopping Cart</a>
+          <a href="wishlist.html">Wishlist</a>
+          <a href="tracking.html">Track Order</a>
+          <a href="#">Contact Support</a>
+        </div>
+        <div class="footer-col">
+          <h4>Publishing</h4>
+          <a href="index.html#services">Submit Manuscript</a>
+          <a href="index.html#services">Author Guidelines</a>
+          <a href="index.html#services">Pricing Plans</a>
+          <a href="index.html#services">Success Stories</a>
+          <a href="index.html#services">FAQ</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2024 Twin Ink Publications. All rights reserved. | Crafted with love for literature.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/twinink.js"></script>
+  <script>
+    let currentResults = [];
+    let currentQuery = '';
+
+    function performSearch(query) {
+      const q = query || document.getElementById('heroSearch').value.trim();
+      if (!q) return;
+      currentQuery = q;
+      TwinInk.addRecentSearch(q);
+      document.getElementById('heroSearch').value = q;
+      document.getElementById('searchInput').value = q;
+
+      const results = TwinInk.searchBooks(q);
+      currentResults = results;
+
+      document.getElementById('recentSearches').style.display = 'none';
+      document.getElementById('noResults').style.display = 'none';
+      document.getElementById('searchResults').style.display = results.length > 0 ? 'block' : 'none';
+      document.getElementById('noResults').style.display = results.length === 0 ? 'block' : 'none';
+
+      if (results.length > 0) {
+        document.getElementById('resultsTitle').textContent = `Search Results for "${q}"`;
+        document.getElementById('resultsCount').textContent = `${results.length} book${results.length > 1 ? 's' : ''} found`;
+        renderResults(results);
+      }
+    }
+
+    function renderResults(books) {
+      const grid = document.getElementById('resultsGrid');
+      grid.innerHTML = books.map(b => TwinInk.createBookCard(b)).join('');
+    }
+
+    function sortResults(sortBy) {
+      let sorted = [...currentResults];
+      if (sortBy === 'newest') sorted.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+      else if (sortBy === 'price-low') sorted.sort((a, b) => Math.min(...Object.values(a.formats).map(f => f.price)) - Math.min(...Object.values(b.formats).map(f => f.price)));
+      else if (sortBy === 'price-high') sorted.sort((a, b) => Math.min(...Object.values(b.formats).map(f => f.price)) - Math.min(...Object.values(a.formats).map(f => f.price)));
+      else sorted.sort((a, b) => b.reviews * b.rating - a.reviews * a.rating);
+      renderResults(sorted);
+    }
+
+    function showRecentSearches() {
+      const recent = TwinInk.state.recentSearches;
+      if (recent.length === 0) return;
+      const container = document.getElementById('recentList');
+      container.innerHTML = recent.map(s =>
+        `<div style="display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-sm);cursor:pointer" onclick="performSearch('${s.replace(/'/g, "\\'")}')">
+          <i class="fas fa-clock" style="color:var(--text-light);font-size:12px"></i>
+          <span style="font-size:14px">${s}</span>
+          <button onclick="event.stopPropagation();TwinInk.state.recentSearches=TwinInk.state.recentSearches.filter(r=>r!=='${s.replace(/'/g, "\\'")}');TwinInk.save();showRecentSearches()" style="margin-left:8px;color:var(--text-light);font-size:12px"><i class="fas fa-times"></i></button>
+        </div>`
+      ).join('');
+      document.getElementById('recentSearches').style.display = 'block';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q');
+      if (q) {
+        document.getElementById('heroSearch').value = q;
+        document.getElementById('searchInput').value = q;
+        performSearch(q);
+      } else {
+        showRecentSearches();
+      }
+
+      document.getElementById('heroSearch').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') performSearch();
+      });
+      document.getElementById('searchInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          const v = e.target.value.trim();
+          if (v) { window.location.href = 'search.html?q=' + encodeURIComponent(v); }
+        }
+      });
+
+      document.querySelectorAll('.search-tag').forEach(tag => {
+        tag.addEventListener('click', function() {
+          const q = this.dataset.query;
+          document.getElementById('heroSearch').value = q;
+          performSearch(q);
+        });
+      });
+
+      document.getElementById('sortResults').addEventListener('change', function() {
+        sortResults(this.value);
+      });
+
+      TwinInk.init();
+    });
+  </script>
+</body>
+</html>

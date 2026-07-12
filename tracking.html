@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Order – Twin Ink Publications</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/twinink.css">
+  <style>
+    .tracking-page { padding: 40px 0 60px; }
+
+    .tracking-page .section-header { text-align: center; margin-bottom: 40px; }
+    .tracking-page .section-header h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: var(--ink-blue);
+      margin-bottom: 8px;
+    }
+    .tracking-page .section-header .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--antique-gold-dark);
+      background: rgba(201,168,76,0.1);
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .tracking-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .tracking-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .tracking-card h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-blue);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .order-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .order-info-item label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .order-info-item span {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Timeline */
+    .tracking-timeline { position: relative; padding: 0; }
+    .tracking-timeline::before {
+      content: '';
+      position: absolute;
+      left: 22px;
+      top: 24px;
+      bottom: 24px;
+      width: 3px;
+      background: var(--border-light);
+      border-radius: 3px;
+    }
+    .tracking-timeline .tracking-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      position: relative;
+      padding-bottom: 32px;
+    }
+    .tracking-timeline .tracking-step:last-child { padding-bottom: 0; }
+
+    .tracking-step-dot {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      position: relative;
+      z-index: 2;
+      transition: all var(--transition-base);
+      border: 3px solid var(--border-light);
+      background: var(--white);
+      color: var(--text-light);
+    }
+    .tracking-step.completed .tracking-step-dot {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(45,125,70,0.25);
+    }
+    .tracking-step.active .tracking-step-dot {
+      background: var(--antique-gold);
+      border-color: var(--antique-gold);
+      color: var(--white);
+      box-shadow: 0 2px 12px rgba(201,168,76,0.35);
+      animation: pulse-dot 2s ease infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 2px 12px rgba(201,168,76,0.35); }
+      50% { box-shadow: 0 2px 20px rgba(201,168,76,0.55); }
+    }
+    .tracking-step.pending .tracking-step-dot {
+      background: var(--white);
+      border-color: var(--border-medium);
+      color: var(--text-light);
+    }
+
+    .tracking-step-content { flex: 1; padding-top: 2px; }
+    .tracking-step-content h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .tracking-step.completed .tracking-step-content h4 { color: var(--success); }
+    .tracking-step.active .tracking-step-content h4 { color: var(--antique-gold-dark); }
+    .tracking-step.pending .tracking-step-content h4 { color: var(--text-light); }
+
+    .tracking-step-content p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+      line-height: 1.4;
+    }
+    .tracking-step-content .step-time {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .tracking-step.pending .tracking-step-content p,
+    .tracking-step.pending .tracking-step-content .step-time {
+      color: var(--text-light);
+    }
+
+    /* Shipping Details */
+    .shipping-detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .shipping-detail-row:last-child { border-bottom: none; }
+    .shipping-detail-row i {
+      font-size: 16px;
+      color: var(--antique-gold);
+      width: 20px;
+      text-align: center;
+      margin-top: 2px;
+    }
+    .shipping-detail-row .detail-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .shipping-detail-row .detail-value {
+      font-size: 14px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Order Items */
+    .tracking-order-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-light);
+      align-items: center;
+    }
+    .tracking-order-item:last-child { border-bottom: none; }
+    .tracking-order-item .book-thumb {
+      width: 64px;
+      height: 88px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 9px;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px;
+      line-height: 1.2;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+    }
+    .tracking-order-item .item-details { flex: 1; }
+    .tracking-order-item .item-details h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .tracking-order-item .item-details p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .tracking-order-item .item-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-blue);
+      white-space: nowrap;
+    }
+
+    /* Support Button */
+    .support-section { text-align: center; margin-top: 12px; }
+    .support-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      background: var(--ink-blue);
+      color: var(--antique-gold-light);
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all var(--transition-base);
+      border: 2px solid transparent;
+    }
+    .support-btn:hover {
+      background: var(--white);
+      color: var(--ink-blue);
+      border-color: var(--ink-blue);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .support-btn i { font-size: 17px; }
+
+    /* No Order Found */
+    .no-order-found {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      margin-bottom: 40px;
+    }
+    .no-order-found i {
+      font-size: 56px;
+      color: var(--border-medium);
+      margin-bottom: 20px;
+    }
+    .no-order-found h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--ink-blue);
+      margin-bottom: 10px;
+    }
+    .no-order-found p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 900px) {
+      .tracking-layout { grid-template-columns: 1fr; }
+      .order-info-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .order-info-grid { grid-template-columns: 1fr; }
+      .tracking-page .section-header h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement-bar">
+    <p>Free delivery on selected orders | Discover stories proudly published by Twin Ink Publications.</p>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav-main">
+      <div class="logo">
+        <div class="logo-icon">TI</div>
+        <div class="logo-text">Twin Ink<small>Publications</small></div>
+      </div>
+      <div class="search-bar">
+        <input type="text" placeholder="Search by book title, author, language, or genre...">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="bookstore.html">Bookstore</a>
+        <a href="bookstore.html?sort=newest">New Releases</a>
+        <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+        <a href="bookstore.html">Genres</a>
+        <a href="index.html#services">Publishing Services</a>
+        <a href="index.html#about">About Us</a>
+      </div>
+      <div class="nav-actions">
+        <a href="account.html" title="Account"><i class="fa-solid fa-user"></i></a>
+        <a href="wishlist.html" title="Wishlist" data-wishlist-count><i class="fa-solid fa-heart"></i><span class="badge"></span></a>
+        <a href="cart.html" title="Cart" data-cart-count><i class="fa-solid fa-shopping-cart"></i><span class="badge"></span></a>
+      </div>
+      <a href="index.html#services" class="btn-publish">Publish Your Book</a>
+    </nav>
+    <div class="mobile-header">
+      <button class="hamburger-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="logo">
+        <div class="logo-icon">TI</div>
+        <div class="logo-text">Twin Ink<small>Publications</small></div>
+      </div>
+      <div class="mobile-header-actions">
+        <button class="search-toggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="account.html" aria-label="Account"><i class="fa-solid fa-user"></i></a>
+        <a href="cart.html" aria-label="Cart" data-cart-count><i class="fa-solid fa-shopping-cart"></i><span class="badge"></span></a>
+      </div>
+    </div>
+    <div class="mobile-search">
+      <div class="search-bar">
+        <input type="text" placeholder="Search by book title, author, language, or genre...">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+    <div class="mobile-nav-overlay"></div>
+    <div class="mobile-nav">
+      <div class="mobile-nav-header">
+        <div class="logo">
+          <div class="logo-icon">TI</div>
+          <div class="logo-text">Twin Ink<small>Publications</small></div>
+        </div>
+        <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <a href="index.html">Home</a>
+      <a href="bookstore.html">Bookstore</a>
+      <a href="bookstore.html?sort=newest">New Releases</a>
+      <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+      <a href="bookstore.html">Genres</a>
+      <a href="index.html#services">Publishing Services</a>
+      <a href="index.html#about">About Us</a>
+      <a href="account.html">My Account</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="index.html#services" class="btn-publish">Publish Your Book</a>
+    </div>
+  </header>
+
+  <main class="tracking-page">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="tag">Order Tracking</span>
+        <h2>Track Your Story's Journey</h2>
+      </div>
+
+      <div id="tracking-content"></div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <div class="logo">
+            <div class="logo-icon">TI</div>
+            <div class="logo-text">Twin Ink<small>Publications</small></div>
+          </div>
+          <p>A proudly Indian publishing house dedicated to amplifying meaningful stories across languages and genres.</p>
+          <div class="social-links">
+            <a href="https://instagram.com/twininkpublications" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com/twininkpublications" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://twitter.com/twininkpub" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://linkedin.com/company/twininkpublications" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="bookstore.html">Bookstore</a></li>
+            <li><a href="bookstore.html?sort=newest">New Releases</a></li>
+            <li><a href="bookstore.html?sort=bestselling">Best Sellers</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="cart.html">Your Cart</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="mailto:support@twinink.in">Contact Us</a></li>
+            <li><a href="mailto:support@twinink.in">Shipping &amp; Returns</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Publishing</h4>
+          <ul>
+            <li><a href="index.html#services">Publishing Services</a></li>
+            <li><a href="mailto:publish@twinink.in">Submit Your Manuscript</a></li>
+            <li><a href="index.html#services">Author Guidelines</a></li>
+            <li><a href="mailto:publish@twinink.in">Partner With Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Twin Ink Publications. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/twinink.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      if (typeof TwinInk !== 'undefined') {
+        TwinInk.init();
+      }
+
+      var container = document.getElementById('tracking-content');
+      var params = new URLSearchParams(window.location.search);
+      var orderId = params.get('id');
+
+      if (!orderId) {
+        showNoOrder('Please provide an order ID to track your shipment.');
+        return;
+      }
+
+      var orders = (typeof TwinInk !== 'undefined' && TwinInk.state && TwinInk.state.orders)
+        ? TwinInk.state.orders : [];
+
+      var order = orders.find(function (o) {
+        return String(o.id) === String(orderId) || String(o.orderId) === String(orderId);
+      });
+
+      if (!order) {
+        showNoOrder('Order <strong>#' + escapeHTML(orderId) + '</strong> was not found. Please check your order ID and try again.');
+        return;
+      }
+
+      renderTracking(order);
+    });
+
+    function escapeHTML(str) {
+      var div = document.createElement('div');
+      div.appendChild(document.createTextNode(str));
+      return div.innerHTML;
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      var d = new Date(dateStr);
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+    }
+
+    function formatDateTime(dateStr) {
+      if (!dateStr) return '';
+      var d = new Date(dateStr);
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var hours = d.getHours();
+      var mins = d.getMinutes();
+      var ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+      return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() + ', ' + hours + ':' + (mins < 10 ? '0' : '') + mins + ' ' + ampm;
+    }
+
+    function showNoOrder(message) {
+      var container = document.getElementById('tracking-content');
+      container.innerHTML =
+        '<div class="no-order-found">' +
+          '<i class="fa-solid fa-box-open"></i>' +
+          '<h3>Order Not Found</h3>' +
+          '<p>' + message + '</p>' +
+          '<a href="bookstore.html" class="btn btn-primary">Browse Our Books</a>' +
+        '</div>';
+    }
+
+    function renderTracking(order) {
+      var container = document.getElementById('tracking-content');
+
+      var orderNumber = order.orderId || order.id || 'N/A';
+      var orderDate = order.date || order.createdAt || order.placedAt || '';
+      var orderTotal = order.total || order.totalAmount || 0;
+      var address = order.address || order.shippingAddress || null;
+      var addressStr = formatAddress(address);
+
+      var steps = getTrackingSteps(order);
+
+      var html = '';
+
+      /* Order Info Card */
+      html += '<div class="tracking-card">';
+      html += '  <h3><i class="fa-solid fa-receipt" style="margin-right:8px;color:var(--antique-gold);"></i>Order Information</h3>';
+      html += '  <div class="order-info-grid">';
+      html += '    <div class="order-info-item">';
+      html += '      <label>Order Number</label>';
+      html += '      <span>#' + escapeHTML(String(orderNumber)) + '</span>';
+      html += '    </div>';
+      html += '    <div class="order-info-item">';
+      html += '      <label>Order Date</label>';
+      html += '      <span>' + (orderDate ? formatDate(orderDate) : 'N/A') + '</span>';
+      html += '    </div>';
+      html += '    <div class="order-info-item">';
+      html += '      <label>Total Amount</label>';
+      html += '      <span>' + (typeof TwinInk !== 'undefined' ? TwinInk.formatPrice(orderTotal) : '₹' + orderTotal) + '</span>';
+      html += '    </div>';
+      html += '  </div>';
+      html += '</div>';
+
+      html += '<div class="tracking-layout">';
+      html += '<div class="tracking-left">';
+
+      /* Tracking Timeline */
+      html += '<div class="tracking-card">';
+      html += '  <h3><i class="fa-solid fa-route" style="margin-right:8px;color:var(--antique-gold);"></i>Tracking Timeline</h3>';
+      html += '  <div class="tracking-timeline">';
+
+      steps.forEach(function (step) {
+        html += '<div class="tracking-step ' + step.state + '">';
+        html += '  <div class="tracking-step-dot"><i class="fa-solid ' + step.icon + '"></i></div>';
+        html += '  <div class="tracking-step-content">';
+        html += '    <h4>' + step.title + '</h4>';
+        html += '    <p>' + step.description + '</p>';
+        if (step.datetime) {
+          html += '    <span class="step-time"><i class="fa-regular fa-clock" style="margin-right:4px;"></i>' + step.datetime + '</span>';
+        }
+        html += '  </div>';
+        html += '</div>';
+      });
+
+      html += '  </div>';
+      html += '</div>';
+
+      /* Shipping Details */
+      var courier = order.courier || 'BlueDart Express';
+      var trackingNumber = order.trackingNumber || 'BD-TRK-XXXXXXXX';
+      var estDelivery = order.estimatedDelivery || order.deliveryDate || '';
+
+      html += '<div class="tracking-card">';
+      html += '  <h3><i class="fa-solid fa-truck-fast" style="margin-right:8px;color:var(--antique-gold);"></i>Shipping Details</h3>';
+
+      html += '  <div class="shipping-detail-row">';
+      html += '    <i class="fa-solid fa-building"></i>';
+      html += '    <div><div class="detail-label">Courier Partner</div><div class="detail-value">' + escapeHTML(courier) + '</div></div>';
+      html += '  </div>';
+
+      html += '  <div class="shipping-detail-row">';
+      html += '    <i class="fa-solid fa-hashtag"></i>';
+      html += '    <div><div class="detail-label">Tracking Number</div><div class="detail-value">' + escapeHTML(trackingNumber) + '</div></div>';
+      html += '  </div>';
+
+      html += '  <div class="shipping-detail-row">';
+      html += '    <i class="fa-regular fa-calendar"></i>';
+      html += '    <div><div class="detail-label">Estimated Delivery</div><div class="detail-value">' + (estDelivery ? formatDate(estDelivery) : 'Calculating...') + '</div></div>';
+      html += '  </div>';
+
+      html += '  <div class="shipping-detail-row">';
+      html += '    <i class="fa-solid fa-location-dot"></i>';
+      html += '    <div><div class="detail-label">Delivery Address</div><div class="detail-value">' + (addressStr || 'No address on file') + '</div></div>';
+      html += '  </div>';
+
+      html += '</div>';
+
+      /* Support */
+      html += '<div class="support-section">';
+      html += '  <a href="mailto:support@twinink.in" class="support-btn"><i class="fa-solid fa-headset"></i> Need Help? Contact Support</a>';
+      html += '</div>';
+
+      html += '</div>'; /* tracking-left */
+
+      /* Order Details Sidebar */
+      html += '<div class="tracking-right">';
+
+      html += '<div class="tracking-card">';
+      html += '  <h3><i class="fa-solid fa-book-open" style="margin-right:8px;color:var(--antique-gold);"></i>Order Details</h3>';
+
+      var items = order.items || order.cartItems || [];
+      if (items.length === 0) {
+        html += '<p style="color:var(--text-muted);font-size:14px;">No items found for this order.</p>';
+      } else {
+        items.forEach(function (item) {
+          var bookId = item.bookId || item.id;
+          var book = (typeof TwinInk !== 'undefined') ? TwinInk.getBook(bookId) : null;
+          var title = item.title || (book ? book.title : 'Book');
+          var coverColor = (book ? book.coverColor : '#1B2A4A') || '#1B2A4A';
+          var format = item.format || 'paperback';
+          var formatLabel = format.charAt(0).toUpperCase() + format.slice(1);
+          var qty = item.qty || 1;
+          var price = item.price || 0;
+          if (book && book.formats && book.formats[format]) {
+            price = book.formats[format].price * qty;
+          }
+
+          html += '<div class="tracking-order-item">';
+          html += '  <div class="book-thumb" style="background:' + coverColor + ';">' + title + '</div>';
+          html += '  <div class="item-details">';
+          html += '    <h4>' + escapeHTML(title) + '</h4>';
+          html += '    <p>' + formatLabel + ' &middot; Qty: ' + qty + '</p>';
+          html += '  </div>';
+          html += '  <div class="item-price">' + (typeof TwinInk !== 'undefined' ? TwinInk.formatPrice(price) : '₹' + price) + '</div>';
+          html += '</div>';
+        });
+      }
+
+      html += '</div>';
+      html += '</div>'; /* tracking-right */
+      html += '</div>'; /* tracking-layout */
+
+      container.innerHTML = html;
+    }
+
+    function getTrackingSteps(order) {
+      var orderDate = order.date || order.createdAt || order.placedAt || new Date().toISOString();
+      var baseDate = new Date(orderDate);
+
+      function addDays(d, days) {
+        var nd = new Date(d);
+        nd.setDate(nd.getDate() + days);
+        return nd;
+      }
+      function addHours(d, hours) {
+        var nd = new Date(d);
+        nd.setHours(nd.getHours() + hours);
+        return nd;
+      }
+
+      var completedSteps = order.completedSteps != null ? order.completedSteps : 3;
+
+      var steps = [
+        {
+          title: 'Order Placed',
+          description: 'Your order has been successfully placed. We\'ve received your book request.',
+          icon: 'fa-check',
+          state: 'pending',
+          datetime: formatDateTime(addHours(baseDate, 0))
+        },
+        {
+          title: 'Payment Confirmed',
+          description: 'Payment has been verified and confirmed for your order.',
+          icon: 'fa-credit-card',
+          state: 'pending',
+          datetime: formatDateTime(addHours(baseDate, 1))
+        },
+        {
+          title: 'Book Packed',
+          description: 'Your book has been carefully packed and is ready for dispatch.',
+          icon: 'fa-box',
+          state: 'pending',
+          datetime: formatDateTime(addDays(baseDate, 1))
+        },
+        {
+          title: 'Shipped',
+          description: 'Your order has been picked up by the courier and is on its way.',
+          icon: 'fa-truck',
+          state: 'pending',
+          datetime: ''
+        },
+        {
+          title: 'Out for Delivery',
+          description: 'Your package is out for delivery and will arrive soon.',
+          icon: 'fa-location-dot',
+          state: 'pending',
+          datetime: ''
+        },
+        {
+          title: 'Delivered',
+          description: 'Your order has been delivered. Enjoy your new read!',
+          icon: 'fa-house',
+          state: 'pending',
+          datetime: ''
+        }
+      ];
+
+      steps.forEach(function (step, idx) {
+        if (idx < completedSteps) {
+          step.state = 'completed';
+        } else if (idx === completedSteps) {
+          step.state = 'active';
+        } else {
+          step.state = 'pending';
+        }
+      });
+
+      return steps;
+    }
+
+    function formatAddress(addr) {
+      if (!addr) return '';
+      if (typeof addr === 'string') return addr;
+
+      var parts = [];
+      if (addr.fullName) parts.push(addr.fullName);
+      if (addr.house) parts.push(addr.house);
+      if (addr.street) parts.push(addr.street);
+      if (addr.landmark) parts.push('Near ' + addr.landmark);
+      if (addr.city) parts.push(addr.city);
+      if (addr.district) parts.push(addr.district);
+      if (addr.state) parts.push(addr.state);
+      if (addr.pincode) parts.push('PIN: ' + addr.pincode);
+      if (addr.mobile) parts.push('Ph: ' + addr.mobile);
+      return parts.join(', ');
+    }
+  </script>
+
+</body>
+</html>

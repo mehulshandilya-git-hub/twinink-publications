@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Wishlist | Twin Ink Publications</title>
+  <meta name="description" content="Your saved books on Twin Ink Publications. Keep track of stories you want to read next.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/twinink.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <p>Free delivery on selected orders | Discover stories proudly published by Twin Ink Publications.</p>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+
+    <!-- Desktop Nav -->
+    <nav class="nav-main">
+      <div class="logo">
+        <div class="logo-icon">TI</div>
+        <div class="logo-text">Twin Ink<small>Publications</small></div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search by book title, author, language, or genre...">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="bookstore.html">Bookstore</a>
+        <a href="bookstore.html?sort=newest">New Releases</a>
+        <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+        <a href="bookstore.html">Genres</a>
+        <a href="#services">Publishing Services</a>
+        <a href="#about">About Us</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="account.html" title="Account"><i class="fa-solid fa-user"></i></a>
+        <a href="wishlist.html" title="Wishlist" class="active" data-wishlist-count><i class="fa-solid fa-heart"></i><span class="badge"></span></a>
+        <a href="cart.html" title="Cart" data-cart-count><i class="fa-solid fa-shopping-cart"></i><span class="badge"></span></a>
+      </div>
+
+      <a href="#services" class="btn-publish">Publish Your Book</a>
+    </nav>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+      <button class="hamburger-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="logo">
+        <div class="logo-icon">TI</div>
+        <div class="logo-text">Twin Ink<small>Publications</small></div>
+      </div>
+      <div class="mobile-header-actions">
+        <button class="search-toggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="account.html" aria-label="Account"><i class="fa-solid fa-user"></i></a>
+        <a href="wishlist.html" aria-label="Wishlist" data-wishlist-count><i class="fa-solid fa-heart"></i><span class="badge"></span></a>
+        <a href="cart.html" aria-label="Cart" data-cart-count><i class="fa-solid fa-shopping-cart"></i><span class="badge"></span></a>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="mobile-search">
+      <div class="search-bar">
+        <input type="text" placeholder="Search by book title, author, language, or genre...">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav-overlay"></div>
+    <div class="mobile-nav">
+      <div class="mobile-nav-header">
+        <div class="logo">
+          <div class="logo-icon">TI</div>
+          <div class="logo-text">Twin Ink<small>Publications</small></div>
+        </div>
+        <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <a href="index.html">Home</a>
+      <a href="bookstore.html">Bookstore</a>
+      <a href="bookstore.html?sort=newest">New Releases</a>
+      <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+      <a href="bookstore.html">Genres</a>
+      <a href="#services">Publishing Services</a>
+      <a href="#about">About Us</a>
+      <a href="account.html">My Account</a>
+      <a href="wishlist.html" class="active">Wishlist</a>
+      <a href="#services" class="btn-publish">Publish Your Book</a>
+    </div>
+
+  </header>
+
+  <!-- Main Content -->
+  <main class="section" style="padding:48px 0 80px;">
+    <div class="container">
+
+      <!-- Page Heading -->
+      <div class="section-header" style="margin-bottom:32px;">
+        <h1 style="font-family:var(--font-display);font-size:clamp(28px,3.5vw,38px);font-weight:700;color:var(--ink-blue);margin-bottom:8px;">
+          <i class="fa-solid fa-heart" style="color:var(--error);margin-right:8px;"></i>Books You Want to Read
+        </h1>
+        <p style="color:var(--text-muted);font-size:16px;" id="wishlist-count-text"></p>
+      </div>
+
+      <!-- Action Bar -->
+      <div id="action-bar" style="display:none;justify-content:flex-end;margin-bottom:24px;">
+        <button class="btn btn-outline-gold btn-sm" id="move-all-btn">
+          <i class="fa-solid fa-cart-plus"></i> Move All Available Books to Cart
+        </button>
+      </div>
+
+      <!-- Wishlist Grid -->
+      <div class="wishlist-grid" id="wishlist-grid"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" style="display:none;text-align:center;padding:80px 24px;">
+        <div style="font-size:80px;color:var(--border-light);margin-bottom:24px;">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <h2 style="font-family:var(--font-display);font-size:28px;color:var(--ink-blue);margin-bottom:12px;">Your literary wishlist is waiting.</h2>
+        <p style="color:var(--text-muted);font-size:16px;margin-bottom:32px;max-width:440px;margin-left:auto;margin-right:auto;">
+          Save books you are excited to read and come back whenever you are ready to take the next step.
+        </p>
+        <a href="bookstore.html" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-book-open"></i> Discover Books
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-col footer-brand">
+          <div class="logo">
+            <div class="logo-icon">TI</div>
+            <div class="logo-text">Twin Ink<small>Publications</small></div>
+          </div>
+          <p>A proudly Indian publishing house dedicated to amplifying meaningful stories across languages and genres.</p>
+          <div class="social-links">
+            <a href="https://instagram.com/twininkpublications" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com/twininkpublications" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://twitter.com/twininkpub" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://linkedin.com/company/twininkpublications" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="bookstore.html">Bookstore</a></li>
+            <li><a href="bookstore.html?sort=newest">New Releases</a></li>
+            <li><a href="bookstore.html?sort=bestselling">Best Sellers</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="cart.html">Your Cart</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="mailto:support@twinink.in">Contact Us</a></li>
+            <li><a href="mailto:support@twinink.in">Shipping &amp; Returns</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Publishing</h4>
+          <ul>
+            <li><a href="#services">Publishing Services</a></li>
+            <li><a href="mailto:publish@twinink.in">Submit Your Manuscript</a></li>
+            <li><a href="#services">Author Guidelines</a></li>
+            <li><a href="mailto:publish@twinink.in">Partner With Us</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Twin Ink Publications. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/twinink.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      if (typeof TwinInk !== 'undefined') {
+        TwinInk.init();
+      }
+
+      var wishlistGrid = document.getElementById('wishlist-grid');
+      var emptyState = document.getElementById('empty-state');
+      var actionBar = document.getElementById('action-bar');
+      var countText = document.getElementById('wishlist-count-text');
+      var moveAllBtn = document.getElementById('move-all-btn');
+
+      function getWishlistBooks() {
+        if (typeof TwinInk === 'undefined') return [];
+        var ids = TwinInk.state.wishlist || [];
+        var books = [];
+        for (var i = 0; i < ids.length; i++) {
+          var book = TwinInk.getBook(ids[i]);
+          if (book) books.push(book);
+        }
+        return books;
+      }
+
+      function isAvailable(book) {
+        for (var key in book.formats) {
+          if (book.formats[key].available) return true;
+        }
+        return false;
+      }
+
+      function getFirstAvailableFormat(book) {
+        if (book.formats.paperback && book.formats.paperback.available) return 'paperback';
+        if (book.formats.hardcover && book.formats.hardcover.available) return 'hardcover';
+        if (book.formats.ebook && book.formats.ebook.available) return 'ebook';
+        return 'paperback';
+      }
+
+      function renderWishlist() {
+        var books = getWishlistBooks();
+
+        if (books.length === 0) {
+          wishlistGrid.innerHTML = '';
+          wishlistGrid.style.display = 'none';
+          emptyState.style.display = '';
+          actionBar.style.display = 'none';
+          countText.textContent = '0 books saved';
+          return;
+        }
+
+        emptyState.style.display = 'none';
+        wishlistGrid.style.display = '';
+        actionBar.style.display = 'flex';
+        countText.textContent = books.length + ' book' + (books.length !== 1 ? 's' : '') + ' saved to your wishlist';
+
+        var html = '';
+        for (var i = 0; i < books.length; i++) {
+          var book = books[i];
+          var fmt = getFirstAvailableFormat(book);
+          var price = book.formats[fmt].price;
+          var mrp = book.formats[fmt].mrp;
+          var discount = TwinInk.getDiscount(mrp, price);
+          var available = isAvailable(book);
+          var stars = '';
+          for (var s = 1; s <= 5; s++) {
+            stars += s <= Math.round(book.rating)
+              ? '<i class="fa-solid fa-star"></i>'
+              : '<i class="fa-regular fa-star"></i>';
+          }
+
+          html += '<div class="product-card" data-book-id="' + book.id + '">';
+          html += '  <div class="product-card-image">';
+          if (book.badge) {
+            var badgeLabel = book.badge === 'bestseller' ? 'Best Seller' : book.badge === 'new' ? 'New' : 'Sale';
+            html += '    <span class="product-badge badge-' + book.badge + '">' + badgeLabel + '</span>';
+          }
+          html += '    <button class="remove-wishlist-btn" data-book-id="' + book.id + '" title="Remove from Wishlist" style="position:absolute;top:12px;right:12px;width:36px;height:36px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--error);box-shadow:var(--shadow-sm);border:none;cursor:pointer;z-index:3;transition:all 0.2s ease;" onmouseenter="this.style.background=\'var(--error)\';this.style.color=\'#fff\'" onmouseleave="this.style.background=\'var(--white)\';this.style.color=\'var(--error)\'"><i class="fa-solid fa-xmark"></i></button>';
+          html += '    <div class="book-3d">';
+          html += '      <div class="book-cover" style="background:' + book.coverColor + '">';
+          html += '        <span class="book-cover-text">' + book.title + '</span>';
+          html += '      </div>';
+          html += '      <div class="book-spine" style="background:' + book.spineColor + '"></div>';
+          html += '    </div>';
+          html += '  </div>';
+          html += '  <div class="product-card-body">';
+          html += '    <a href="book.html?id=' + book.id + '" style="text-decoration:none;color:inherit;">';
+          html += '      <h3 class="product-card-title">' + book.title + '</h3>';
+          html += '    </a>';
+          html += '    <p class="product-card-author">By ' + book.author + '</p>';
+          html += '    <div class="product-card-rating">';
+          html += '      <div class="stars">' + stars + '</div>';
+          html += '      <span class="rating-count">(' + book.reviews + ')</span>';
+          html += '    </div>';
+          html += '    <div class="product-card-pricing">';
+          html += '      <span class="price-current">' + TwinInk.formatPrice(price) + '</span>';
+          if (mrp > price) {
+            html += '      <span class="price-original">' + TwinInk.formatPrice(mrp) + '</span>';
+            html += '      <span class="price-discount">' + discount + '% off</span>';
+          }
+          html += '    </div>';
+          if (available) {
+            html += '    <div class="product-card-availability"><i class="fa-solid fa-check"></i> In Stock</div>';
+          } else {
+            html += '    <div class="product-card-availability" style="color:var(--error);"><i class="fa-solid fa-xmark"></i> Out of Stock</div>';
+          }
+          html += '    <div class="product-card-delivery">Delivery in ' + book.delivery + '</div>';
+          html += '    <div class="product-card-buttons">';
+          html += '      <button class="btn btn-primary btn-sm add-cart-btn" data-book-id="' + book.id + '"' + (!available ? ' disabled style="opacity:0.5;cursor:not-allowed;"' : '') + '><i class="fa-solid fa-shopping-cart"></i> Add to Cart</button>';
+          html += '      <button class="btn btn-secondary btn-sm buy-now-btn" data-book-id="' + book.id + '"' + (!available ? ' disabled style="opacity:0.5;cursor:not-allowed;"' : '') + '><i class="fa-solid fa-bolt"></i> Buy Now</button>';
+          html += '    </div>';
+          html += '  </div>';
+          html += '</div>';
+        }
+
+        wishlistGrid.innerHTML = html;
+        bindEvents();
+      }
+
+      function bindEvents() {
+
+        document.querySelectorAll('.add-cart-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var bookId = parseInt(this.getAttribute('data-book-id'));
+            var book = TwinInk.getBook(bookId);
+            if (!book) return;
+            var fmt = getFirstAvailableFormat(book);
+            TwinInk.addToCart(bookId, fmt);
+            var idx = TwinInk.state.wishlist.indexOf(bookId);
+            if (idx > -1) TwinInk.state.wishlist.splice(idx, 1);
+            TwinInk.save();
+            TwinInk.updateBadges();
+            renderWishlist();
+          });
+        });
+
+        document.querySelectorAll('.buy-now-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var bookId = parseInt(this.getAttribute('data-book-id'));
+            var book = TwinInk.getBook(bookId);
+            if (!book) return;
+            var fmt = getFirstAvailableFormat(book);
+            TwinInk.addToCart(bookId, fmt);
+            var idx = TwinInk.state.wishlist.indexOf(bookId);
+            if (idx > -1) TwinInk.state.wishlist.splice(idx, 1);
+            TwinInk.save();
+            TwinInk.updateBadges();
+            window.location.href = 'cart.html';
+          });
+        });
+
+        document.querySelectorAll('.remove-wishlist-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var bookId = parseInt(this.getAttribute('data-book-id'));
+            var idx = TwinInk.state.wishlist.indexOf(bookId);
+            if (idx > -1) TwinInk.state.wishlist.splice(idx, 1);
+            TwinInk.save();
+            TwinInk.updateBadges();
+            renderWishlist();
+            TwinInk.showToast('Removed from wishlist');
+          });
+        });
+      }
+
+      moveAllBtn.addEventListener('click', function () {
+        var books = getWishlistBooks();
+        var added = 0;
+        for (var i = 0; i < books.length; i++) {
+          if (isAvailable(books[i])) {
+            var fmt = getFirstAvailableFormat(books[i]);
+            TwinInk.addToCart(books[i].id, fmt);
+            added++;
+          }
+        }
+        TwinInk.state.wishlist = [];
+        TwinInk.save();
+        TwinInk.updateBadges();
+        renderWishlist();
+        if (added > 0) {
+          TwinInk.showToast(added + ' book' + (added !== 1 ? 's' : '') + ' moved to cart', 'success');
+        }
+      });
+
+      renderWishlist();
+    });
+  </script>
+
+</body>
+</html>

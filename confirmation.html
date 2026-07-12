@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed | Twin Ink Publications</title>
+  <link rel="stylesheet" href="css/twinink.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .confirm-animation { position:relative; width:120px; height:120px; margin:0 auto 28px; }
+    .confirm-circle { position:absolute; inset:0; border-radius:50%; background:var(--success-bg); display:flex; align-items:center; justify-content:center; animation:confirmPop 0.6s ease; }
+    .confirm-check { font-size:52px; color:var(--success); animation:confirmDraw 0.8s ease 0.3s both; opacity:0; }
+    .confirm-ring { position:absolute; inset:-8px; border-radius:50%; border:3px solid var(--success); opacity:0; animation:confirmRing 0.8s ease 0.5s both; }
+    @keyframes confirmPop { 0%{transform:scale(0);opacity:0} 60%{transform:scale(1.15)} 100%{transform:scale(1);opacity:1} }
+    @keyframes confirmDraw { 0%{opacity:0;transform:scale(0.5)} 100%{opacity:1;transform:scale(1)} }
+    @keyframes confirmRing { 0%{opacity:0;transform:scale(0.8)} 100%{opacity:0.4;transform:scale(1.2)} }
+    .confetti-container { position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden; }
+    .confetti { position:absolute; width:8px; height:8px; top:-10px; animation:confettiFall linear forwards; }
+    @keyframes confettiFall { 0%{transform:translateY(0) rotate(0deg);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+    .order-items-list { margin:16px 0; }
+    .order-item-row { display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid var(--border-light); }
+    .order-item-row:last-child { border-bottom:none; }
+    .order-item-cover { width:48px; height:68px; border-radius:4px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:8px; font-family:var(--font-display); padding:4px; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="announcement-bar">
+    Free delivery on selected orders | Discover stories proudly published by <span>Twin Ink Publications</span>.
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-main">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">TI</div>
+          <div class="logo-text">Twin Ink<small>Publications</small></div>
+        </a>
+        <div class="search-bar">
+          <input type="text" placeholder="Search by book title, author, language, or genre..." autocomplete="off">
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+          <div class="search-suggestions"></div>
+        </div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="bookstore.html">Bookstore</a>
+          <a href="bookstore.html?sort=newest">New Releases</a>
+          <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+          <a href="bookstore.html">Genres</a>
+          <a href="index.html#services">Publishing Services</a>
+          <a href="index.html#about">About Us</a>
+        </div>
+        <div class="nav-actions">
+          <a href="account.html" class="nav-action-btn"><i class="fas fa-user"></i></a>
+          <a href="wishlist.html" class="nav-action-btn"><i class="fas fa-heart"></i><span class="badge" data-wishlist-count></span></a>
+          <a href="cart.html" class="nav-action-btn"><i class="fas fa-shopping-bag"></i><span class="badge" data-cart-count></span></a>
+          <a href="index.html#services" class="btn-publish">Publish Your Book</a>
+        </div>
+      </nav>
+      <div class="mobile-header">
+        <button class="hamburger"><i class="fas fa-bars"></i></button>
+        <a href="index.html" class="logo"><div class="logo-icon">TI</div><div class="logo-text">Twin Ink<small>Publications</small></div></a>
+        <div class="mobile-actions">
+          <a href="account.html" class="nav-action-btn"><i class="fas fa-user"></i></a>
+          <a href="cart.html" class="nav-action-btn"><i class="fas fa-shopping-bag"></i><span class="badge" data-cart-count></span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-overlay"></div>
+  <div class="mobile-nav">
+    <div class="mobile-nav-header">
+      <div class="logo"><div class="logo-icon">TI</div><div class="logo-text">Twin Ink<small>Publications</small></div></div>
+      <button class="mobile-nav-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="bookstore.html">Bookstore</a>
+      <a href="bookstore.html?sort=newest">New Releases</a>
+      <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+      <a href="index.html#services">Publishing Services</a>
+      <a href="account.html">My Account</a>
+      <a href="cart.html">Cart</a>
+    </div>
+  </div>
+
+  <div class="confetti-container" id="confetti"></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="confirmation-page" id="confirmationContent">
+        <div class="confirm-animation">
+          <div class="confirm-ring"></div>
+          <div class="confirm-circle">
+            <i class="fas fa-check confirm-check"></i>
+          </div>
+        </div>
+        <h1>Your Next Story Is on Its Way!</h1>
+        <p class="subtitle">Thank you for ordering from Twin Ink Publications. Your order has been successfully placed.</p>
+
+        <div class="confirmation-details" id="orderDetails"></div>
+
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <a href="#" id="trackBtn" class="btn btn-primary btn-lg"><i class="fas fa-truck"></i> Track My Order</a>
+          <a href="bookstore.html" class="btn btn-outline btn-lg"><i class="fas fa-book-open"></i> Continue Shopping</a>
+        </div>
+
+        <p style="margin-top:32px;font-size:14px;color:var(--text-muted);max-width:500px;margin-left:auto;margin-right:auto">
+          An order confirmation has been sent to your registered email address and mobile number.
+        </p>
+      </div>
+
+      <div class="confirmation-page" id="noOrder" style="display:none">
+        <div style="font-size:80px;color:var(--border-light);margin-bottom:24px"><i class="fas fa-book-open"></i></div>
+        <h1>No Recent Order</h1>
+        <p class="subtitle">It seems you haven't placed an order yet.</p>
+        <a href="bookstore.html" class="btn btn-primary btn-lg">Explore Books</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom:16px"><div class="logo-icon">TI</div><div class="logo-text">Twin Ink<small>Publications</small></div></div>
+          <p>A complete literary ecosystem where stories are written, professionally published, discovered, purchased, and remembered.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Quick Links</h4><a href="bookstore.html">Browse Books</a><a href="bookstore.html?sort=newest">New Releases</a><a href="bookstore.html?sort=bestselling">Best Sellers</a><a href="index.html#services">Publishing Services</a><a href="index.html#about">About Us</a></div>
+        <div class="footer-col"><h4>Customer Service</h4><a href="account.html">My Account</a><a href="cart.html">Shopping Cart</a><a href="wishlist.html">Wishlist</a><a href="tracking.html">Track Order</a><a href="#">Contact Support</a></div>
+        <div class="footer-col"><h4>Publishing</h4><a href="index.html#services">Submit Manuscript</a><a href="index.html#services">Author Guidelines</a><a href="index.html#services">Pricing Plans</a><a href="index.html#services">Success Stories</a><a href="index.html#services">FAQ</a></div>
+      </div>
+      <div class="footer-bottom">&copy; 2024 Twin Ink Publications. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/twinink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const orderId = sessionStorage.getItem('ti_last_order');
+      const orders = TwinInk.state.orders;
+      const order = orderId ? orders.find(o => o.id === orderId) : orders[orders.length - 1];
+
+      if (!order) {
+        document.getElementById('confirmationContent').style.display = 'none';
+        document.getElementById('noOrder').style.display = 'block';
+        TwinInk.init();
+        return;
+      }
+
+      document.getElementById('trackBtn').href = 'tracking.html?id=' + order.id;
+
+      let itemsHTML = '';
+      (order.items || []).forEach(item => {
+        const book = TwinInk.getBook(item.bookId);
+        if (!book) return;
+        itemsHTML += `<div class="order-item-row">
+          <div class="order-item-cover" style="background:${book.coverColor}">${book.title.substring(0,25)}</div>
+          <div style="flex:1"><div style="font-weight:600;font-size:14px">${book.title}</div><div style="font-size:13px;color:var(--text-muted)">${item.format.charAt(0).toUpperCase()+item.format.slice(1)} × ${item.qty}</div></div>
+          <div style="font-weight:600">${TwinInk.formatPrice(item.price * item.qty)}</div>
+        </div>`;
+      });
+
+      const addr = order.address || {};
+      const addrText = [addr.name, addr.house, addr.street, addr.landmark, addr.city, addr.district, addr.state, 'India'].filter(Boolean).join(', ');
+
+      document.getElementById('orderDetails').innerHTML = `
+        <div class="detail-row"><span class="label">Order Number</span><span class="value">${order.id}</span></div>
+        <div class="detail-row"><span class="label">Order Date</span><span class="value">${new Date(order.date).toLocaleDateString('en-IN', {year:'numeric',month:'long',day:'numeric'})}</span></div>
+        <div class="detail-row" style="flex-direction:column"><span class="label" style="margin-bottom:8px">Books Ordered</span><div class="order-items-list">${itemsHTML}</div></div>
+        <div class="detail-row"><span class="label">Payment Status</span><span class="value" style="color:var(--success)">${order.paymentMethod === 'cod' ? 'Cash on Delivery' : 'Paid'}</span></div>
+        <div class="detail-row"><span class="label">Delivery Address</span><span class="value" style="max-width:300px;text-align:right">${addrText || 'No address provided'}</span></div>
+        <div class="detail-row"><span class="label">Estimated Delivery</span><span class="value">${new Date(Date.now() + 5*86400000).toLocaleDateString('en-IN', {year:'numeric',month:'long',day:'numeric'})}</span></div>
+        <div class="detail-row"><span class="label">Total Amount</span><span class="value" style="font-size:18px;color:var(--ink-blue)">${TwinInk.formatPrice(order.total)}</span></div>
+      `;
+
+      launchConfetti();
+      TwinInk.init();
+    });
+
+    function launchConfetti() {
+      const container = document.getElementById('confetti');
+      const colors = ['#C9A84C','#1B2A4A','#E8D48B','#2D7D46','#B71C1C','#8B2252'];
+      for (let i = 0; i < 50; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + '%';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        c.style.animationDelay = Math.random() * 1.5 + 's';
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        c.style.width = (Math.random() * 6 + 4) + 'px';
+        c.style.height = (Math.random() * 6 + 4) + 'px';
+        container.appendChild(c);
+      }
+      setTimeout(() => container.innerHTML = '', 5000);
+    }
+  </script>
+</body>
+</html>

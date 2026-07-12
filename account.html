@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | Twin Ink Publications</title>
+  <meta name="description" content="Manage your Twin Ink Publications account. View orders, track shipments, update your profile, and manage your literary journey.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/twinink.css">
+  <style>
+    .auth-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 28px;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .auth-tab-btn {
+      flex: 1;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      background: var(--white);
+      color: var(--text-muted);
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .auth-tab-btn.active {
+      background: var(--ink-blue);
+      color: var(--white);
+    }
+    .auth-tab-btn:hover:not(.active) {
+      background: var(--ivory);
+    }
+    .password-field {
+      position: relative;
+    }
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .password-toggle:hover { color: var(--text-primary); }
+    .strength-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border-light);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 2px;
+      transition: all var(--transition-fast);
+    }
+    .strength-label {
+      font-size: 12px;
+      margin-top: 4px;
+      color: var(--text-muted);
+    }
+    .account-section {
+      display: none;
+    }
+    .account-section.active {
+      display: block;
+    }
+    .account-welcome {
+      margin-bottom: 32px;
+    }
+    .account-welcome h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink-blue);
+      margin-bottom: 8px;
+    }
+    .account-welcome p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .profile-section {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .profile-section h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-blue);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .order-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+    .order-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: var(--ivory);
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .order-id {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink-blue);
+    }
+    .order-date {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .order-card-body {
+      padding: 16px 20px;
+    }
+    .order-items {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .order-item-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .order-item-thumb {
+      width: 36px;
+      height: 50px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6px;
+      color: #fff;
+      text-align: center;
+      padding: 2px;
+      line-height: 1.2;
+    }
+    .order-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .order-total {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+    .orders-empty {
+      text-align: center;
+      padding: 60px 24px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+    }
+    .orders-empty-icon {
+      font-size: 64px;
+      color: var(--border-light);
+      margin-bottom: 20px;
+    }
+    .orders-empty h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--ink-blue);
+      margin-bottom: 8px;
+    }
+    .orders-empty p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .addresses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .saved-address-card {
+      padding: 20px;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      position: relative;
+    }
+    .saved-address-card.default {
+      border-color: var(--antique-gold);
+    }
+    .default-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      background: var(--antique-gold);
+      color: var(--white);
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .saved-address-card .address-name {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .saved-address-card .address-detail {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 4px;
+    }
+    .saved-address-card .address-phone {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .saved-address-card .address-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+    .saved-address-card .address-btns button {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--antique-gold-dark);
+    }
+    .saved-address-card .address-btns .delete-btn {
+      color: var(--error);
+    }
+    .add-address-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      border: 2px dashed var(--border-medium);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      color: var(--text-muted);
+      background: transparent;
+      width: 100%;
+      font-size: 14px;
+    }
+    .add-address-card:hover {
+      border-color: var(--antique-gold);
+      color: var(--antique-gold-dark);
+      background: rgba(201,168,76,0.04);
+    }
+    .add-address-card i {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+      position: relative;
+    }
+    .modal-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-blue);
+      margin-bottom: 20px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--text-muted);
+      transition: all var(--transition-fast);
+    }
+    .modal-close:hover {
+      background: var(--ivory);
+      color: var(--text-primary);
+    }
+    .notification-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .notification-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      align-items: flex-start;
+    }
+    .notification-item.unread {
+      border-left: 3px solid var(--antique-gold);
+      background: rgba(201,168,76,0.03);
+    }
+    .notification-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .notification-icon.order { background: var(--info-bg); color: var(--info); }
+    .notification-icon.promo { background: var(--success-bg); color: var(--success); }
+    .notification-icon.system { background: var(--warning-bg); color: var(--warning); }
+    .notification-body h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .notification-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .notification-body .notif-time {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+    .support-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .support-card {
+      padding: 24px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      text-align: center;
+      transition: all var(--transition-fast);
+    }
+    .support-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .support-card i {
+      font-size: 32px;
+      color: var(--antique-gold);
+      margin-bottom: 14px;
+    }
+    .support-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .support-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .tab-content-hidden { display: none; }
+    .wishlist-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .wishlist-preview-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      transition: all var(--transition-fast);
+    }
+    .wishlist-preview-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .wishlist-preview-img {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .wishlist-preview-img .mini-book {
+      width: 70px;
+      height: 100px;
+      border-radius: 2px 6px 6px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 8px;
+      font-family: var(--font-display);
+      text-align: center;
+      padding: 6px;
+      line-height: 1.2;
+      box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+    }
+    .wishlist-preview-body {
+      padding: 12px;
+    }
+    .wishlist-preview-body h4 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wishlist-preview-body p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .saved-later-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .saved-later-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+    .saved-later-thumb {
+      width: 50px;
+      height: 70px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7px;
+      color: #fff;
+      text-align: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .saved-later-info { flex: 1; }
+    .saved-later-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .saved-later-info p { font-size: 12px; color: var(--text-muted); }
+    .saved-later-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .payment-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .payment-method-card {
+      padding: 20px;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--white);
+    }
+    .payment-method-card .pm-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--ink-blue);
+      flex-shrink: 0;
+    }
+    .payment-method-card .pm-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .payment-method-card .pm-info p { font-size: 12px; color: var(--text-muted); }
+    .reviews-empty {
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+    }
+    .reviews-empty i {
+      font-size: 48px;
+      color: var(--border-light);
+      margin-bottom: 16px;
+    }
+    .reviews-empty h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--ink-blue);
+      margin-bottom: 6px;
+    }
+    .reviews-empty p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .success-msg {
+      padding: 14px 20px;
+      background: var(--success-bg);
+      color: var(--success);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .success-msg.show { display: flex; }
+    .auth-message {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .auth-message.error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .auth-message.success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .auth-message.show { display: block; }
+    @media (max-width: 768px) {
+      .auth-container { padding: 32px 0; }
+      .auth-card { padding: 24px; }
+      .addresses-grid { grid-template-columns: 1fr; }
+      .support-options { grid-template-columns: 1fr; }
+      .wishlist-preview-grid { grid-template-columns: repeat(2, 1fr); }
+      .payment-methods-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <p>Free delivery on selected orders | Discover stories proudly published by Twin Ink Publications.</p>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+
+    <!-- Desktop Nav -->
+    <nav class="nav-main">
+      <div class="logo">
+        <div class="logo-icon">TI</div>
+        <div class="logo-text">Twin Ink<small>Publications</small></div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search by book title, author, language, or genre...">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="bookstore.html">Bookstore</a>
+        <a href="bookstore.html?sort=newest">New Releases</a>
+        <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+        <a href="bookstore.html">Genres</a>
+        <a href="#services">Publishing Services</a>
+        <a href="#about">About Us</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="account.html" class="active" title="Account"><i class="fa-solid fa-user"></i></a>
+        <a href="wishlist.html" title="Wishlist" data-wishlist-count><i class="fa-solid fa-heart"></i><span class="badge"></span></a>
+        <a href="cart.html" title="Cart" data-cart-count><i class="fa-solid fa-shopping-cart"></i><span class="badge"></span></a>
+      </div>
+
+      <a href="#services" class="btn-publish">Publish Your Book</a>
+    </nav>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+      <button class="hamburger-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="logo">
+        <div class="logo-icon">TI</div>
+        <div class="logo-text">Twin Ink<small>Publications</small></div>
+      </div>
+      <div class="mobile-header-actions">
+        <button class="search-toggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="account.html" aria-label="Account" class="active"><i class="fa-solid fa-user"></i></a>
+        <a href="wishlist.html" aria-label="Wishlist" data-wishlist-count><i class="fa-solid fa-heart"></i><span class="badge"></span></a>
+        <a href="cart.html" aria-label="Cart" data-cart-count><i class="fa-solid fa-shopping-cart"></i><span class="badge"></span></a>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="mobile-search">
+      <div class="search-bar">
+        <input type="text" placeholder="Search by book title, author, language, or genre...">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav-overlay"></div>
+    <div class="mobile-nav">
+      <div class="mobile-nav-header">
+        <div class="logo">
+          <div class="logo-icon">TI</div>
+          <div class="logo-text">Twin Ink<small>Publications</small></div>
+        </div>
+        <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <a href="index.html">Home</a>
+      <a href="bookstore.html">Bookstore</a>
+      <a href="bookstore.html?sort=newest">New Releases</a>
+      <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+      <a href="bookstore.html">Genres</a>
+      <a href="#services">Publishing Services</a>
+      <a href="#about">About Us</a>
+      <a href="account.html" class="active">My Account</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="#services" class="btn-publish">Publish Your Book</a>
+    </div>
+
+  </header>
+
+  <!-- ======================== -->
+  <!-- VIEW 1: AUTH (Login/Register) -->
+  <!-- ======================== -->
+  <main id="auth-view" class="section" style="padding:48px 0 80px;">
+    <div class="container">
+      <div class="auth-container">
+        <div class="auth-card">
+
+          <!-- Tab Toggle -->
+          <div class="auth-tabs" id="auth-tabs">
+            <button class="auth-tab-btn active" data-tab="signin">Sign In</button>
+            <button class="auth-tab-btn" data-tab="signup">Create Account</button>
+          </div>
+
+          <!-- Auth Message -->
+          <div class="auth-message" id="auth-message"></div>
+
+          <!-- ====== SIGN IN FORM ====== -->
+          <form id="signin-form">
+            <h2>Welcome Back, Reader</h2>
+            <p class="auth-subtitle">Sign in to access your books, orders, and publishing journey.</p>
+
+            <div class="social-login">
+              <button type="button" class="social-btn" id="google-signin-btn">
+                <i class="fa-brands fa-google"></i> Google
+              </button>
+            </div>
+            <div class="auth-divider">or continue with email</div>
+
+            <div class="form-group">
+              <label for="signin-email">Email or Mobile Number <span class="required">*</span></label>
+              <input type="text" id="signin-email" class="form-control" placeholder="Enter your email or mobile number" required>
+            </div>
+
+            <div class="form-group">
+              <label for="signin-password">Password <span class="required">*</span></label>
+              <div class="password-field">
+                <input type="password" id="signin-password" class="form-control" placeholder="Enter your password" required style="padding-right:42px;">
+                <button type="button" class="password-toggle" data-target="signin-password">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div style="text-align:right;margin-bottom:20px;">
+              <button type="button" class="forgot-link" id="show-forgot" style="font-size:13px;color:var(--antique-gold-dark);font-weight:500;background:none;border:none;cursor:pointer;">Forgot Password?</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+            <p class="auth-footer">Don't have an account? <button type="button" class="switch-tab" data-tab="signup" style="background:none;border:none;color:var(--antique-gold-dark);font-weight:600;cursor:pointer;font-size:14px;">Create one</button></p>
+          </form>
+
+          <!-- ====== CREATE ACCOUNT FORM ====== -->
+          <form id="signup-form" style="display:none;">
+            <h2>Join Twin Ink</h2>
+            <p class="auth-subtitle">Create your account to start your literary journey.</p>
+
+            <div class="social-login">
+              <button type="button" class="social-btn" id="google-signup-btn">
+                <i class="fa-brands fa-google"></i> Google
+              </button>
+            </div>
+            <div class="auth-divider">or continue with email</div>
+
+            <div class="form-group">
+              <label for="signup-name">Full Name <span class="required">*</span></label>
+              <input type="text" id="signup-name" class="form-control" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-email">Email Address <span class="required">*</span></label>
+              <input type="email" id="signup-email" class="form-control" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-mobile">Mobile Number <span class="required">*</span></label>
+              <input type="tel" id="signup-mobile" class="form-control" placeholder="Enter your mobile number" required>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-password">Password <span class="required">*</span></label>
+              <div class="password-field">
+                <input type="password" id="signup-password" class="form-control" placeholder="Create a password" required style="padding-right:42px;">
+                <button type="button" class="password-toggle" data-target="signup-password">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+              <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+              <div class="strength-label" id="strength-label"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-confirm-password">Confirm Password <span class="required">*</span></label>
+              <div class="password-field">
+                <input type="password" id="signup-confirm-password" class="form-control" placeholder="Confirm your password" required style="padding-right:42px;">
+                <button type="button" class="password-toggle" data-target="signup-confirm-password">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-check">
+                <input type="checkbox" id="signup-terms" required>
+                <span>I agree to the <a href="#" style="color:var(--antique-gold-dark);font-weight:600;">Terms &amp; Conditions</a> and <a href="#" style="color:var(--antique-gold-dark);font-weight:600;">Privacy Policy</a></span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+
+            <p class="auth-footer">Already have an account? <button type="button" class="switch-tab" data-tab="signin" style="background:none;border:none;color:var(--antique-gold-dark);font-weight:600;cursor:pointer;font-size:14px;">Sign In</button></p>
+          </form>
+
+          <!-- ====== FORGOT PASSWORD FORM ====== -->
+          <form id="forgot-form" style="display:none;">
+            <h2>Reset Password</h2>
+            <p class="auth-subtitle">Enter your email address and we will send you a link to reset your password.</p>
+
+            <div class="form-group" style="margin-top:24px;">
+              <label for="forgot-email">Email Address <span class="required">*</span></label>
+              <input type="email" id="forgot-email" class="form-control" placeholder="Enter your registered email" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Send Reset Link</button>
+
+            <p class="auth-footer" style="margin-top:16px;">
+              <button type="button" id="back-to-signin" style="background:none;border:none;color:var(--antique-gold-dark);font-weight:600;cursor:pointer;font-size:14px;">
+                <i class="fa-solid fa-arrow-left"></i> Back to Sign In
+              </button>
+            </p>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================== -->
+  <!-- VIEW 2: ACCOUNT DASHBOARD -->
+  <!-- ======================== -->
+  <main id="dashboard-view" class="section" style="padding:48px 0 80px;" hidden>
+    <div class="container">
+      <div class="account-layout">
+
+        <!-- Left Sidebar -->
+        <aside class="account-sidebar">
+          <div class="user-info">
+            <div class="user-avatar" id="user-avatar">R</div>
+            <div class="user-name" id="user-name">Reader</div>
+            <div class="user-email" id="user-email">reader@twinink.in</div>
+          </div>
+          <nav class="account-nav" id="account-nav">
+            <a href="#" data-section="profile" class="active"><i class="fa-solid fa-user"></i> My Profile</a>
+            <a href="#" data-section="orders"><i class="fa-solid fa-box"></i> My Orders</a>
+            <a href="#" data-section="tracking"><i class="fa-solid fa-truck"></i> Track Orders</a>
+            <a href="#" data-section="addresses"><i class="fa-solid fa-location-dot"></i> Saved Addresses</a>
+            <a href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a>
+            <a href="#" data-section="saved-later"><i class="fa-solid fa-bookmark"></i> Saved for Later</a>
+            <a href="#" data-section="payments"><i class="fa-solid fa-credit-card"></i> Payment Methods</a>
+            <a href="#" data-section="reviews"><i class="fa-solid fa-star"></i> Book Reviews</a>
+            <a href="#" data-section="notifications"><i class="fa-solid fa-bell"></i> Notifications</a>
+            <a href="#" data-section="support"><i class="fa-solid fa-headset"></i> Customer Support</a>
+            <a href="#" id="logout-btn" style="color:var(--error);"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+          </nav>
+        </aside>
+
+        <!-- Right Content -->
+        <div id="account-content">
+
+          <!-- Welcome -->
+          <div class="account-welcome">
+            <h2>Welcome Back, Reader</h2>
+            <p>Your books, orders, recommendations, and publishing journey&mdash;all in one place.</p>
+          </div>
+
+          <!-- ===== MY PROFILE ===== -->
+          <div class="account-section active" id="section-profile">
+            <div class="profile-section">
+              <h3><i class="fa-solid fa-user" style="margin-right:8px;color:var(--antique-gold);"></i>Personal Information</h3>
+              <div class="success-msg" id="profile-success">
+                <i class="fa-solid fa-check-circle"></i> Profile updated successfully!
+              </div>
+              <form id="profile-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="profile-name">Full Name <span class="required">*</span></label>
+                    <input type="text" id="profile-name" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-email">Email Address</label>
+                    <input type="email" id="profile-email" class="form-control" disabled style="background:var(--ivory);color:var(--text-muted);">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="profile-mobile">Mobile Number</label>
+                    <input type="tel" id="profile-mobile" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-dob">Date of Birth</label>
+                    <input type="date" id="profile-dob" class="form-control">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top:8px;">Save Profile</button>
+              </form>
+            </div>
+
+            <div class="profile-section">
+              <h3><i class="fa-solid fa-lock" style="margin-right:8px;color:var(--antique-gold);"></i>Change Password</h3>
+              <form id="change-password-form">
+                <div class="form-group">
+                  <label for="current-password">Current Password <span class="required">*</span></label>
+                  <div class="password-field">
+                    <input type="password" id="current-password" class="form-control" placeholder="Enter current password" required style="padding-right:42px;">
+                    <button type="button" class="password-toggle" data-target="current-password">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="new-password">New Password <span class="required">*</span></label>
+                  <div class="password-field">
+                    <input type="password" id="new-password" class="form-control" placeholder="Enter new password" required style="padding-right:42px;">
+                    <button type="button" class="password-toggle" data-target="new-password">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="confirm-new-password">Confirm New Password <span class="required">*</span></label>
+                  <div class="password-field">
+                    <input type="password" id="confirm-new-password" class="form-control" placeholder="Confirm new password" required style="padding-right:42px;">
+                    <button type="button" class="password-toggle" data-target="confirm-new-password">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Password</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- ===== MY ORDERS ===== -->
+          <div class="account-section" id="section-orders">
+            <div class="profile-section">
+              <h3><i class="fa-solid fa-box" style="margin-right:8px;color:var(--antique-gold);"></i>Order History</h3>
+              <div id="orders-list"></div>
+              <div id="orders-empty" class="orders-empty" style="display:none;">
+                <div class="orders-empty-icon"><i class="fa-solid fa-box-open"></i></div>
+                <h3>No orders yet</h3>
+                <p>When you place an order, it will appear here so you can track it easily.</p>
+                <a href="bookstore.html" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> Browse Books</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== TRACK ORDERS ===== -->
+          <div class="account-section" id="section-tracking">
+            <div class="profile-section">
+              <h3><i class="fa-solid fa-truck" style="margin-right:8px;color:var(--antique-gold);"></i>Track Your Orders</h3>
+              <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">Enter your order ID to track the current status of your shipment.</p>
+              <div style="display:flex;gap:8px;margin-bottom:24px;">
+                <input type="text" class="form-control" placeholder="Enter Order ID (e.g. TI-0001)" id="track-order-input" style="max-width:320px;">
+                <button class="btn btn-primary" id="track-order-btn">Track</button>
+              </div>
+              <div id="track-result"></div>
+            </div>
+          </div>
+
+          <!-- ===== SAVED ADDRESSES ===== -->
+          <div class="account-section" id="section-addresses">
+            <div class="profile-section">
+              <h3><i class="fa-solid fa-location-dot" style="margin-right:8px;color:var(--antique-gold);"></i>Saved Addresses</h3>
+              <div id="addresses-grid" class="addresses-grid"></div>
+              <button class="add-address-card" id="add-address-btn" style="margin-top:16px;">
+                <i class="fa-solid fa-plus"></i>
+                Add New Address
+              </button>
+            </div>
+          </div>
+
+          <!-- ===== SAVED FOR LATER ===== -->
+          <div class="account-section" id="section-saved-later">
+            <div class="profile-section">
+              <h3><i class="fa-solid fa-bookmark" style="margin-right:8px;color:var(--antique-gold);"></i>Saved for Later</h3>
+              <div id="saved-later-list" class="saved-later-grid"></div>
+              <div id="saved-later-empty" style="display:none;text-align:center;padding:40px 24px;">
+                <i class="fa-solid fa-bookmark" style="font-size:48px;color:var(--border-light);margin-bottom:16px;display:block;"></i>
+                <p style="color:var(--text-muted);font-size:14px;">No books saved for later.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== PAYMENT METHODS ===== -->
+          <div class="account-section" id="section-payments">
+            <div class="profile-section">
+              <h3><i class="fa-solid fa-credit-card" style="margin-right:8px;color:var(--antique-gold);"></i>Payment Methods</h3>
+              <div id="payments-grid" class="payment-methods-grid">
+                <div class="payment-method-card">
+                  <div class="pm-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                  <div class="pm-info">
+                    <h4>Cash on Delivery</h4>
+                    <p>Pay when your order arrives</p>
+                  </div>
+                </div>
+                <div class="payment-method-card">
+                  <div class="pm-icon"><i class="fa-solid fa-building-columns"></i></div>
+                  <div class="pm-info">
+                    <h4>UPI / Net Banking</h4>
+                    <p>Pay securely via UPI or net banking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== BOOK REVIEWS ===== -->
+          <div class="account-section" id="section-reviews">
+            <div class="profile-section">
+              <h3><i class="fa-solid fa-star" style="margin-right:8px;color:var(--antique-gold);"></i>Book Reviews</h3>
+              <div class="reviews-empty">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <h3>No reviews yet</h3>
+                <p>Share your thoughts on books you have read. Your reviews help fellow readers discover great stories.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== NOTIFICATIONS ===== -->
+          <div class="account-section" id="section-notifications">
+            <div class="profile-section">
+              <h3><i class="fa-solid fa-bell" style="margin-right:8px;color:var(--antique-gold);"></i>Notifications</h3>
+              <div class="notification-list" id="notifications-list">
+                <div class="notification-item unread">
+                  <div class="notification-icon order"><i class="fa-solid fa-box"></i></div>
+                  <div class="notification-body">
+                    <h4>Welcome to Twin Ink Publications!</h4>
+                    <p>Your account has been created successfully. Start exploring our curated collection of books and discover stories worth remembering.</p>
+                    <div class="notif-time">Just now</div>
+                  </div>
+                </div>
+                <div class="notification-item">
+                  <div class="notification-icon promo"><i class="fa-solid fa-tag"></i></div>
+                  <div class="notification-body">
+                    <h4>Special Offer: Free Shipping</h4>
+                    <p>Enjoy free delivery on your first order. Browse our bookstore and find your next great read!</p>
+                    <div class="notif-time">1 day ago</div>
+                  </div>
+                </div>
+                <div class="notification-item">
+                  <div class="notification-icon system"><i class="fa-solid fa-info-circle"></i></div>
+                  <div class="notification-body">
+                    <h4>Publishing Services Available</h4>
+                    <p>Have a manuscript? Twin Ink Publications offers end-to-end publishing support. Submit your work today.</p>
+                    <div class="notif-time">3 days ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== CUSTOMER SUPPORT ===== -->
+          <div class="account-section" id="section-support">
+            <div class="profile-section">
+              <h3><i class="fa-solid fa-headset" style="margin-right:8px;color:var(--antique-gold);"></i>Customer Support</h3>
+              <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">How can we help you? Choose an option below or reach out to our support team directly.</p>
+              <div class="support-options">
+                <div class="support-card">
+                  <i class="fa-solid fa-envelope"></i>
+                  <h4>Email Us</h4>
+                  <p>Send us a detailed message and we will respond within 24 hours.</p>
+                  <a href="mailto:support@twinink.in" class="btn btn-outline-gold btn-sm">support@twinink.in</a>
+                </div>
+                <div class="support-card">
+                  <i class="fa-solid fa-phone"></i>
+                  <h4>Call Us</h4>
+                  <p>Reach our support team Monday to Saturday, 10 AM - 6 PM IST.</p>
+                  <a href="tel:+919876543210" class="btn btn-outline-gold btn-sm">+91 98765 43210</a>
+                </div>
+                <div class="support-card">
+                  <i class="fa-brands fa-whatsapp"></i>
+                  <h4>WhatsApp</h4>
+                  <p>Chat with us on WhatsApp for quick assistance with orders and queries.</p>
+                  <a href="https://wa.me/919876543210" target="_blank" class="btn btn-outline-gold btn-sm">Chat on WhatsApp</a>
+                </div>
+                <div class="support-card">
+                  <i class="fa-solid fa-circle-question"></i>
+                  <h4>FAQs</h4>
+                  <p>Find answers to the most commonly asked questions about orders, shipping, and returns.</p>
+                  <button class="btn btn-outline-gold btn-sm faq-trigger">View FAQs</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====== ADDRESS MODAL ====== -->
+  <div class="modal-overlay" id="address-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="address-modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="address-modal-title">Add New Address</h3>
+      <form id="address-form">
+        <input type="hidden" id="address-edit-id" value="">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="addr-name">Full Name <span class="required">*</span></label>
+            <input type="text" id="addr-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="addr-phone">Phone Number <span class="required">*</span></label>
+            <input type="tel" id="addr-phone" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="addr-type">Address Type</label>
+          <select id="addr-type" class="form-control">
+            <option value="Home">Home</option>
+            <option value="Office">Office</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="addr-line1">Address Line 1 <span class="required">*</span></label>
+          <input type="text" id="addr-line1" class="form-control" placeholder="House No., Building, Street" required>
+        </div>
+        <div class="form-group">
+          <label for="addr-line2">Address Line 2</label>
+          <input type="text" id="addr-line2" class="form-control" placeholder="Landmark, Area (optional)">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="addr-city">City <span class="required">*</span></label>
+            <input type="text" id="addr-city" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="addr-state">State <span class="required">*</span></label>
+            <input type="text" id="addr-state" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="addr-pincode">Pincode <span class="required">*</span></label>
+            <input type="text" id="addr-pincode" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="addr-country">Country</label>
+            <input type="text" id="addr-country" class="form-control" value="India" disabled>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-check">
+            <input type="checkbox" id="addr-default">
+            <span>Set as default address</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="address-save-btn">Save Address</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-col footer-brand">
+          <div class="logo">
+            <div class="logo-icon">TI</div>
+            <div class="logo-text">Twin Ink<small>Publications</small></div>
+          </div>
+          <p>A proudly Indian publishing house dedicated to amplifying meaningful stories across languages and genres.</p>
+          <div class="social-links">
+            <a href="https://instagram.com/twininkpublications" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com/twininkpublications" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://twitter.com/twininkpub" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://linkedin.com/company/twininkpublications" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="bookstore.html">Bookstore</a></li>
+            <li><a href="bookstore.html?sort=newest">New Releases</a></li>
+            <li><a href="bookstore.html?sort=bestselling">Best Sellers</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="cart.html">Your Cart</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="mailto:support@twinink.in">Contact Us</a></li>
+            <li><a href="mailto:support@twinink.in">Shipping &amp; Returns</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Publishing</h4>
+          <ul>
+            <li><a href="#services">Publishing Services</a></li>
+            <li><a href="mailto:publish@twinink.in">Submit Your Manuscript</a></li>
+            <li><a href="#services">Author Guidelines</a></li>
+            <li><a href="mailto:publish@twinink.in">Partner With Us</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Twin Ink Publications. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/twinink.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      if (typeof TwinInk !== 'undefined') {
+        TwinInk.init();
+      }
+
+      // ===========================
+      // ELEMENT REFERENCES
+      // ===========================
+      var authView = document.getElementById('auth-view');
+      var dashboardView = document.getElementById('dashboard-view');
+      var authTabs = document.getElementById('auth-tabs');
+      var signinForm = document.getElementById('signin-form');
+      var signupForm = document.getElementById('signup-form');
+      var forgotForm = document.getElementById('forgot-form');
+      var authMessage = document.getElementById('auth-message');
+      var accountNav = document.getElementById('account-nav');
+      var accountContent = document.getElementById('account-content');
+      var logoutBtn = document.getElementById('logout-btn');
+
+      // ===========================
+      // UTILITY FUNCTIONS
+      // ===========================
+      function showAuthMsg(text, type) {
+        authMessage.textContent = text;
+        authMessage.className = 'auth-message show ' + type;
+      }
+      function hideAuthMsg() {
+        authMessage.className = 'auth-message';
+      }
+
+      function showSection(sectionName) {
+        var sections = accountContent.querySelectorAll('.account-section');
+        for (var i = 0; i < sections.length; i++) {
+          sections[i].classList.remove('active');
+        }
+        var target = document.getElementById('section-' + sectionName);
+        if (target) target.classList.add('active');
+
+        var navLinks = accountNav.querySelectorAll('a[data-section]');
+        for (var i = 0; i < navLinks.length; i++) {
+          navLinks[i].classList.remove('active');
+          if (navLinks[i].getAttribute('data-section') === sectionName) {
+            navLinks[i].classList.add('active');
+          }
+        }
+      }
+
+      function populateDashboard(user) {
+        if (!user) return;
+        var name = user.name || 'Reader';
+        var email = user.email || '';
+        var initial = name.charAt(0).toUpperCase();
+
+        document.getElementById('user-avatar').textContent = initial;
+        document.getElementById('user-name').textContent = name;
+        document.getElementById('user-email').textContent = email;
+
+        var welcomeH2 = dashboardView.querySelector('.account-welcome h2');
+        if (welcomeH2) welcomeH2.textContent = 'Welcome Back, ' + name.split(' ')[0];
+
+        document.getElementById('profile-name').value = name;
+        document.getElementById('profile-email').value = email;
+        document.getElementById('profile-mobile').value = user.mobile || '';
+        document.getElementById('profile-dob').value = user.dob || '';
+      }
+
+      function switchToDashboard(user) {
+        authView.hidden = true;
+        authView.style.display = 'none';
+        dashboardView.hidden = false;
+        dashboardView.style.display = '';
+        populateDashboard(user);
+        renderOrders();
+        renderAddresses();
+        renderSavedForLater();
+      }
+
+      function switchToAuth() {
+        dashboardView.hidden = true;
+        dashboardView.style.display = 'none';
+        authView.hidden = false;
+        authView.style.display = '';
+        hideAuthMsg();
+      }
+
+      // ===========================
+      // AUTH VIEW: TAB SWITCHING
+      // ===========================
+      function switchAuthTab(tab) {
+        hideAuthMsg();
+        signinForm.style.display = 'none';
+        signupForm.style.display = 'none';
+        forgotForm.style.display = 'none';
+
+        var tabBtns = authTabs.querySelectorAll('.auth-tab-btn');
+        for (var i = 0; i < tabBtns.length; i++) {
+          tabBtns[i].classList.remove('active');
+          if (tabBtns[i].getAttribute('data-tab') === tab) {
+            tabBtns[i].classList.add('active');
+          }
+        }
+
+        if (tab === 'signin') signinForm.style.display = '';
+        else if (tab === 'signup') signupForm.style.display = '';
+        else if (tab === 'forgot') forgotForm.style.display = '';
+      }
+
+      authTabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('.auth-tab-btn');
+        if (btn) switchAuthTab(btn.getAttribute('data-tab'));
+      });
+
+      document.querySelectorAll('.switch-tab').forEach(function (el) {
+        el.addEventListener('click', function () {
+          switchAuthTab(this.getAttribute('data-tab'));
+        });
+      });
+
+      document.getElementById('show-forgot').addEventListener('click', function () {
+        switchAuthTab('forgot');
+      });
+
+      document.getElementById('back-to-signin').addEventListener('click', function () {
+        switchAuthTab('signin');
+      });
+
+      // ===========================
+      // PASSWORD TOGGLE
+      // ===========================
+      document.querySelectorAll('.password-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = this.getAttribute('data-target');
+          var input = document.getElementById(targetId);
+          if (!input) return;
+          var icon = this.querySelector('i');
+          if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+          } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+          }
+        });
+      });
+
+      // ===========================
+      // PASSWORD STRENGTH INDICATOR
+      // ===========================
+      var signupPassword = document.getElementById('signup-password');
+      var strengthFill = document.getElementById('strength-fill');
+      var strengthLabel = document.getElementById('strength-label');
+
+      signupPassword.addEventListener('input', function () {
+        var val = this.value;
+        var score = 0;
+        if (val.length >= 6) score++;
+        if (val.length >= 10) score++;
+        if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+        if (/\d/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        var colors = ['#e0e0e0', '#C62828', '#E65100', '#F9A825', '#2E7D32', '#1B5E20'];
+        var labels = ['', 'Very Weak', 'Weak', 'Fair', 'Strong', 'Very Strong'];
+
+        if (val.length === 0) {
+          strengthFill.style.width = '0';
+          strengthLabel.textContent = '';
+          return;
+        }
+
+        var pct = (score / 5) * 100;
+        strengthFill.style.width = pct + '%';
+        strengthFill.style.background = colors[score];
+        strengthLabel.textContent = labels[score];
+        strengthLabel.style.color = colors[score];
+      });
+
+      // ===========================
+      // SIGN IN HANDLER
+      // ===========================
+      signinForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        hideAuthMsg();
+
+        var emailOrMobile = document.getElementById('signin-email').value.trim();
+        var password = document.getElementById('signin-password').value;
+
+        if (!emailOrMobile || !password) {
+          showAuthMsg('Please fill in all required fields.', 'error');
+          return;
+        }
+
+        var user = {
+          name: 'Reader',
+          email: emailOrMobile.indexOf('@') > -1 ? emailOrMobile : emailOrMobile + '@twinink.in',
+          mobile: emailOrMobile.indexOf('@') === -1 ? emailOrMobile : '',
+          dob: ''
+        };
+
+        if (typeof TwinInk !== 'undefined') {
+          if (TwinInk.state.user) {
+            user.name = TwinInk.state.user.name || 'Reader';
+            user.dob = TwinInk.state.user.dob || '';
+            user.mobile = TwinInk.state.user.mobile || user.mobile;
+            if (TwinInk.state.user.email) user.email = TwinInk.state.user.email;
+          }
+          TwinInk.state.user = user;
+          TwinInk.save();
+        }
+
+        switchToDashboard(user);
+        if (typeof TwinInk !== 'undefined') TwinInk.showToast('Welcome back!', 'success');
+      });
+
+      // ===========================
+      // GOOGLE SIGN IN (SIMULATED)
+      // ===========================
+      document.getElementById('google-signin-btn').addEventListener('click', function () {
+        simulateGoogleAuth();
+      });
+      document.getElementById('google-signup-btn').addEventListener('click', function () {
+        simulateGoogleAuth();
+      });
+
+      function simulateGoogleAuth() {
+        var user = {
+          name: 'Reader',
+          email: 'reader@gmail.com',
+          mobile: '',
+          dob: ''
+        };
+        if (typeof TwinInk !== 'undefined') {
+          if (TwinInk.state.user) {
+            user.name = TwinInk.state.user.name || 'Reader';
+            user.dob = TwinInk.state.user.dob || '';
+            user.mobile = TwinInk.state.user.mobile || '';
+            if (TwinInk.state.user.email) user.email = TwinInk.state.user.email;
+          }
+          TwinInk.state.user = user;
+          TwinInk.save();
+        }
+        switchToDashboard(user);
+        if (typeof TwinInk !== 'undefined') TwinInk.showToast('Signed in with Google!', 'success');
+      }
+
+      // ===========================
+      // CREATE ACCOUNT HANDLER
+      // ===========================
+      signupForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        hideAuthMsg();
+
+        var name = document.getElementById('signup-name').value.trim();
+        var email = document.getElementById('signup-email').value.trim();
+        var mobile = document.getElementById('signup-mobile').value.trim();
+        var password = document.getElementById('signup-password').value;
+        var confirmPassword = document.getElementById('signup-confirm-password').value;
+        var terms = document.getElementById('signup-terms').checked;
+
+        if (!name || !email || !mobile || !password || !confirmPassword) {
+          showAuthMsg('Please fill in all required fields.', 'error');
+          return;
+        }
+
+        if (password.length < 6) {
+          showAuthMsg('Password must be at least 6 characters long.', 'error');
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          showAuthMsg('Passwords do not match.', 'error');
+          return;
+        }
+
+        if (!terms) {
+          showAuthMsg('Please agree to the Terms & Conditions and Privacy Policy.', 'error');
+          return;
+        }
+
+        var user = { name: name, email: email, mobile: mobile, dob: '' };
+
+        if (typeof TwinInk !== 'undefined') {
+          TwinInk.state.user = user;
+          TwinInk.save();
+        }
+
+        switchToDashboard(user);
+        if (typeof TwinInk !== 'undefined') TwinInk.showToast('Account created successfully!', 'success');
+      });
+
+      // ===========================
+      // FORGOT PASSWORD HANDLER
+      // ===========================
+      forgotForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('forgot-email').value.trim();
+        if (!email) {
+          showAuthMsg('Please enter your email address.', 'error');
+          return;
+        }
+        hideAuthMsg();
+        showAuthMsg('Password reset link has been sent to ' + email + '. Please check your inbox.', 'success');
+        forgotForm.reset();
+      });
+
+      // ===========================
+      // SIDEBAR NAVIGATION
+      // ===========================
+      accountNav.addEventListener('click', function (e) {
+        e.preventDefault();
+        var link = e.target.closest('a[data-section]');
+        if (link) {
+          showSection(link.getAttribute('data-section'));
+          return;
+        }
+      });
+
+      // ===========================
+      // LOGOUT
+      // ===========================
+      logoutBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (typeof TwinInk !== 'undefined') {
+          TwinInk.state.user = null;
+          TwinInk.save();
+        }
+        switchToAuth();
+        signinForm.reset();
+        signupForm.reset();
+        forgotForm.reset();
+        switchAuthTab('signin');
+        if (typeof TwinInk !== 'undefined') TwinInk.showToast('Logged out successfully');
+      });
+
+      // ===========================
+      // PROFILE SAVE
+      // ===========================
+      document.getElementById('profile-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('profile-name').value.trim();
+        var mobile = document.getElementById('profile-mobile').value.trim();
+        var dob = document.getElementById('profile-dob').value;
+
+        if (!name) return;
+
+        if (typeof TwinInk !== 'undefined' && TwinInk.state.user) {
+          TwinInk.state.user.name = name;
+          TwinInk.state.user.mobile = mobile;
+          TwinInk.state.user.dob = dob;
+          TwinInk.save();
+          populateDashboard(TwinInk.state.user);
+        }
+
+        var msg = document.getElementById('profile-success');
+        msg.classList.add('show');
+        setTimeout(function () { msg.classList.remove('show'); }, 3000);
+        if (typeof TwinInk !== 'undefined') TwinInk.showToast('Profile updated!', 'success');
+      });
+
+      // ===========================
+      // CHANGE PASSWORD
+      // ===========================
+      document.getElementById('change-password-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var current = document.getElementById('current-password').value;
+        var newPass = document.getElementById('new-password').value;
+        var confirmPass = document.getElementById('confirm-new-password').value;
+
+        if (!current || !newPass || !confirmPass) return;
+
+        if (newPass.length < 6) {
+          if (typeof TwinInk !== 'undefined') TwinInk.showToast('New password must be at least 6 characters', 'error');
+          return;
+        }
+
+        if (newPass !== confirmPass) {
+          if (typeof TwinInk !== 'undefined') TwinInk.showToast('New passwords do not match', 'error');
+          return;
+        }
+
+        this.reset();
+        if (typeof TwinInk !== 'undefined') TwinInk.showToast('Password updated successfully!', 'success');
+      });
+
+      // ===========================
+      // RENDER ORDERS
+      // ===========================
+      function renderOrders() {
+        var ordersList = document.getElementById('orders-list');
+        var ordersEmpty = document.getElementById('orders-empty');
+        var orders = [];
+
+        if (typeof TwinInk !== 'undefined') {
+          orders = TwinInk.state.orders || [];
+        }
+
+        if (orders.length === 0) {
+          ordersList.innerHTML = '';
+          ordersList.style.display = 'none';
+          ordersEmpty.style.display = '';
+          return;
+        }
+
+        ordersEmpty.style.display = 'none';
+        ordersList.style.display = '';
+        var html = '<div class="order-list">';
+
+        for (var i = 0; i < orders.length; i++) {
+          var order = orders[i];
+          var orderId = order.id || ('TI-' + String(i + 1).padStart(4, '0'));
+          var orderDate = order.date || 'Recently';
+          var items = order.items || [];
+          var total = order.total || 0;
+          var status = order.status || 'Processing';
+
+          var statusClass = 'status-processing';
+          if (status === 'Delivered') statusClass = 'status-delivered';
+          else if (status === 'Shipped') statusClass = 'status-shipped';
+          else if (status === 'Cancelled') statusClass = 'status-cancelled';
+          else if (status === 'New') statusClass = 'status-new';
+
+          html += '<div class="order-card">';
+          html += '  <div class="order-card-header">';
+          html += '    <span class="order-id">Order #' + orderId + '</span>';
+          html += '    <span class="order-date">' + orderDate + '</span>';
+          html += '    <span class="status-badge ' + statusClass + '">' + status + '</span>';
+          html += '  </div>';
+          html += '  <div class="order-card-body">';
+          html += '    <div class="order-items">';
+
+          for (var j = 0; j < items.length; j++) {
+            var item = items[j];
+            var book = typeof TwinInk !== 'undefined' ? TwinInk.getBook(item.bookId) : null;
+            if (book) {
+              html += '      <div class="order-item-mini">';
+              html += '        <div class="order-item-thumb" style="background:' + book.coverColor + ';">' + book.title.substring(0, 12) + '</div>';
+              html += '        <div><strong>' + book.title + '</strong><br><span style="color:var(--text-muted);font-size:12px;">Qty: ' + (item.qty || 1) + '</span></div>';
+              html += '      </div>';
+            }
+          }
+
+          html += '    </div>';
+          html += '  </div>';
+          html += '  <div class="order-card-footer">';
+          html += '    <span class="order-total">Total: ' + (typeof TwinInk !== 'undefined' ? TwinInk.formatPrice(total) : '₹' + total) + '</span>';
+          html += '    <a href="tracking.html?id=' + orderId + '" class="btn btn-outline-gold btn-sm"><i class="fa-solid fa-truck"></i> Track</a>';
+          html += '  </div>';
+          html += '</div>';
+        }
+
+        html += '</div>';
+        ordersList.innerHTML = html;
+      }
+
+      // ===========================
+      // TRACK ORDER
+      // ===========================
+      document.getElementById('track-order-btn').addEventListener('click', function () {
+        var input = document.getElementById('track-order-input').value.trim();
+        var result = document.getElementById('track-result');
+
+        if (!input) {
+          result.innerHTML = '<p style="color:var(--error);font-size:14px;">Please enter an order ID.</p>';
+          return;
+        }
+
+        var orders = (typeof TwinInk !== 'undefined') ? TwinInk.state.orders : [];
+        var found = null;
+        for (var i = 0; i < orders.length; i++) {
+          if (orders[i].id === input) {
+            found = orders[i];
+            break;
+          }
+        }
+
+        if (!found) {
+          result.innerHTML = '<p style="color:var(--text-muted);font-size:14px;">No order found with ID <strong>' + input + '</strong>. Please check and try again.</p>';
+          return;
+        }
+
+        var status = found.status || 'Processing';
+        var steps = ['Order Placed', 'Processing', 'Shipped', 'Out for Delivery', 'Delivered'];
+        var currentIdx = steps.indexOf(status) > -1 ? steps.indexOf(status) : 1;
+
+        var html = '<div class="profile-section" style="margin-top:0;">';
+        html += '<h3 style="margin-top:0;">Order #' + found.id + '</h3>';
+        html += '<div class="tracking-timeline">';
+        for (var s = 0; s < steps.length; s++) {
+          var stepClass = s < currentIdx ? 'completed' : s === currentIdx ? 'active' : '';
+          var icon = s < currentIdx ? 'fa-check' : s === currentIdx ? 'fa-circle-dot' : 'fa-circle';
+          html += '<div class="tracking-step ' + stepClass + '">';
+          html += '  <div class="tracking-step-dot"><i class="fa-solid ' + icon + '"></i></div>';
+          html += '  <div class="tracking-step-content"><h4>' + steps[s] + '</h4></div>';
+          html += '</div>';
+        }
+        html += '</div></div>';
+        result.innerHTML = html;
+      });
+
+      // ===========================
+      // RENDER ADDRESSES
+      // ===========================
+      function getAddresses() {
+        if (typeof TwinInk !== 'undefined') return TwinInk.state.addresses || [];
+        return [];
+      }
+
+      function renderAddresses() {
+        var grid = document.getElementById('addresses-grid');
+        var addresses = getAddresses();
+
+        if (addresses.length === 0) {
+          grid.innerHTML = '';
+          return;
+        }
+
+        var html = '';
+        for (var i = 0; i < addresses.length; i++) {
+          var addr = addresses[i];
+          html += '<div class="saved-address-card' + (addr.isDefault ? ' default' : '') + '">';
+          if (addr.isDefault) html += '<span class="default-badge">Default</span>';
+          html += '<div class="address-name">' + (addr.name || '') + '</div>';
+          html += '<div class="address-detail">' + (addr.line1 || '') + '</div>';
+          if (addr.line2) html += '<div class="address-detail">' + addr.line2 + '</div>';
+          html += '<div class="address-detail">' + (addr.city || '') + ', ' + (addr.state || '') + ' - ' + (addr.pincode || '') + '</div>';
+          html += '<div class="address-detail">India</div>';
+          html += '<div class="address-phone"><i class="fa-solid fa-phone" style="margin-right:4px;"></i>' + (addr.phone || '') + '</div>';
+          html += '<div class="address-btns">';
+          html += '  <button class="edit-addr-btn" data-index="' + i + '"><i class="fa-solid fa-pen"></i> Edit</button>';
+          html += '  <button class="delete-addr-btn" data-index="' + i + '" style="color:var(--error);"><i class="fa-solid fa-trash"></i> Delete</button>';
+          html += '</div>';
+          html += '</div>';
+        }
+
+        grid.innerHTML = html;
+
+        grid.querySelectorAll('.edit-addr-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(this.getAttribute('data-index'));
+            openAddressModal(idx);
+          });
+        });
+
+        grid.querySelectorAll('.delete-addr-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(this.getAttribute('data-index'));
+            deleteAddress(idx);
+          });
+        });
+      }
+
+      // ===========================
+      // ADDRESS MODAL
+      // ===========================
+      var addressModal = document.getElementById('address-modal');
+
+      document.getElementById('add-address-btn').addEventListener('click', function () {
+        openAddressModal(-1);
+      });
+
+      document.getElementById('address-modal-close').addEventListener('click', function () {
+        addressModal.classList.remove('active');
+      });
+
+      addressModal.addEventListener('click', function (e) {
+        if (e.target === addressModal) addressModal.classList.remove('active');
+      });
+
+      function openAddressModal(editIndex) {
+        var form = document.getElementById('address-form');
+        form.reset();
+        document.getElementById('addr-country').value = 'India';
+        document.getElementById('address-edit-id').value = editIndex;
+        document.getElementById('address-modal-title').textContent = editIndex >= 0 ? 'Edit Address' : 'Add New Address';
+        document.getElementById('address-save-btn').textContent = editIndex >= 0 ? 'Update Address' : 'Save Address';
+
+        if (editIndex >= 0) {
+          var addresses = getAddresses();
+          var addr = addresses[editIndex];
+          if (addr) {
+            document.getElementById('addr-name').value = addr.name || '';
+            document.getElementById('addr-phone').value = addr.phone || '';
+            document.getElementById('addr-type').value = addr.type || 'Home';
+            document.getElementById('addr-line1').value = addr.line1 || '';
+            document.getElementById('addr-line2').value = addr.line2 || '';
+            document.getElementById('addr-city').value = addr.city || '';
+            document.getElementById('addr-state').value = addr.state || '';
+            document.getElementById('addr-pincode').value = addr.pincode || '';
+            document.getElementById('addr-default').checked = !!addr.isDefault;
+          }
+        }
+
+        addressModal.classList.add('active');
+      }
+
+      document.getElementById('address-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var editId = document.getElementById('address-edit-id').value;
+        var addrData = {
+          name: document.getElementById('addr-name').value.trim(),
+          phone: document.getElementById('addr-phone').value.trim(),
+          type: document.getElementById('addr-type').value,
+          line1: document.getElementById('addr-line1').value.trim(),
+          line2: document.getElementById('addr-line2').value.trim(),
+          city: document.getElementById('addr-city').value.trim(),
+          state: document.getElementById('addr-state').value.trim(),
+          pincode: document.getElementById('addr-pincode').value.trim(),
+          country: 'India',
+          isDefault: document.getElementById('addr-default').checked
+        };
+
+        if (typeof TwinInk !== 'undefined') {
+          if (addrData.isDefault) {
+            for (var i = 0; i < TwinInk.state.addresses.length; i++) {
+              TwinInk.state.addresses[i].isDefault = false;
+            }
+          }
+
+          if (editId !== '' && parseInt(editId) >= 0) {
+            TwinInk.state.addresses[parseInt(editId)] = addrData;
+          } else {
+            TwinInk.state.addresses.push(addrData);
+          }
+          TwinInk.save();
+        }
+
+        addressModal.classList.remove('active');
+        renderAddresses();
+        if (typeof TwinInk !== 'undefined') TwinInk.showToast('Address saved!', 'success');
+      });
+
+      function deleteAddress(index) {
+        if (typeof TwinInk !== 'undefined') {
+          TwinInk.state.addresses.splice(index, 1);
+          TwinInk.save();
+        }
+        renderAddresses();
+        if (typeof TwinInk !== 'undefined') TwinInk.showToast('Address deleted');
+      }
+
+      // ===========================
+      // RENDER SAVED FOR LATER
+      // ===========================
+      function renderSavedForLater() {
+        var list = document.getElementById('saved-later-list');
+        var empty = document.getElementById('saved-later-empty');
+        var saved = [];
+
+        if (typeof TwinInk !== 'undefined') {
+          saved = TwinInk.state.savedForLater || [];
+        }
+
+        if (saved.length === 0) {
+          list.innerHTML = '';
+          list.style.display = 'none';
+          empty.style.display = '';
+          return;
+        }
+
+        empty.style.display = 'none';
+        list.style.display = '';
+        var html = '';
+
+        for (var i = 0; i < saved.length; i++) {
+          var item = saved[i];
+          var book = typeof TwinInk !== 'undefined' ? TwinInk.getBook(item.bookId) : null;
+          if (!book) continue;
+
+          html += '<div class="saved-later-item">';
+          html += '  <div class="saved-later-thumb" style="background:' + book.coverColor + ';">' + book.title.substring(0, 10) + '</div>';
+          html += '  <div class="saved-later-info">';
+          html += '    <h4>' + book.title + '</h4>';
+          html += '    <p>' + book.author + '</p>';
+          html += '  </div>';
+          html += '  <div class="saved-later-btns">';
+          html += '    <button class="btn btn-primary btn-sm move-to-cart-sfl" data-index="' + i + '"><i class="fa-solid fa-cart-plus"></i> Move to Cart</button>';
+          html += '    <button class="btn btn-outline btn-sm remove-sfl" data-index="' + i + '" style="color:var(--error);border-color:var(--error);"><i class="fa-solid fa-xmark"></i></button>';
+          html += '  </div>';
+          html += '</div>';
+        }
+
+        list.innerHTML = html;
+
+        list.querySelectorAll('.move-to-cart-sfl').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(this.getAttribute('data-index'));
+            if (typeof TwinInk !== 'undefined') {
+              var entry = TwinInk.state.savedForLater[idx];
+              if (entry) {
+                TwinInk.addToCart(entry.bookId, entry.format || 'paperback');
+                TwinInk.state.savedForLater.splice(idx, 1);
+                TwinInk.save();
+                renderSavedForLater();
+              }
+            }
+          });
+        });
+
+        list.querySelectorAll('.remove-sfl').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(this.getAttribute('data-index'));
+            if (typeof TwinInk !== 'undefined') {
+              TwinInk.state.savedForLater.splice(idx, 1);
+              TwinInk.save();
+              renderSavedForLater();
+              TwinInk.showToast('Removed from saved items');
+            }
+          });
+        });
+      }
+
+      // ===========================
+      // INIT: CHECK LOGIN STATE
+      // ===========================
+      var user = (typeof TwinInk !== 'undefined') ? TwinInk.state.user : null;
+      if (user) {
+        switchToDashboard(user);
+      } else {
+        switchToAuth();
+      }
+
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - Twin Ink Publications</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/twinink.css">
+</head>
+<body>
+
+  <div class="announcement-bar">
+    Free delivery on selected orders | Discover stories proudly published by Twin Ink Publications.
+  </div>
+
+  <header class="site-header">
+    <nav class="nav-main">
+      <div class="logo">
+        <div class="logo-icon">TI</div>
+        <div class="logo-text">Twin Ink<small>Publications</small></div>
+      </div>
+      <div class="search-bar">
+        <input type="text" placeholder="Search by book title, author, language, or genre...">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="bookstore.html">Bookstore</a>
+        <a href="bookstore.html?sort=newest">New Releases</a>
+        <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+        <a href="bookstore.html">Genres</a>
+        <a href="index.html#services">Publishing Services</a>
+        <a href="index.html#about">About Us</a>
+      </div>
+      <div class="nav-actions">
+        <a href="account.html" title="Account"><i class="fa-solid fa-user"></i></a>
+        <a href="wishlist.html" title="Wishlist" data-wishlist-count><i class="fa-solid fa-heart"></i><span class="badge"></span></a>
+        <a href="cart.html" title="Cart" data-cart-count><i class="fa-solid fa-shopping-cart"></i><span class="badge"></span></a>
+      </div>
+      <a href="index.html#services" class="btn-publish">Publish Your Book</a>
+    </nav>
+    <div class="mobile-header">
+      <button class="hamburger-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="logo">
+        <div class="logo-icon">TI</div>
+        <div class="logo-text">Twin Ink<small>Publications</small></div>
+      </div>
+      <div class="mobile-header-actions">
+        <button class="search-toggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="account.html" aria-label="Account"><i class="fa-solid fa-user"></i></a>
+        <a href="cart.html" aria-label="Cart" data-cart-count><i class="fa-solid fa-shopping-cart"></i><span class="badge"></span></a>
+      </div>
+    </div>
+    <div class="mobile-search">
+      <div class="search-bar">
+        <input type="text" placeholder="Search by book title, author, language, or genre...">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+    <div class="mobile-nav-overlay"></div>
+    <div class="mobile-nav">
+      <div class="mobile-nav-header">
+        <div class="logo">
+          <div class="logo-icon">TI</div>
+          <div class="logo-text">Twin Ink<small>Publications</small></div>
+        </div>
+        <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <a href="index.html">Home</a>
+      <a href="bookstore.html">Bookstore</a>
+      <a href="bookstore.html?sort=newest">New Releases</a>
+      <a href="bookstore.html?sort=bestselling">Best Sellers</a>
+      <a href="bookstore.html">Genres</a>
+      <a href="index.html#services">Publishing Services</a>
+      <a href="index.html#about">About Us</a>
+      <a href="account.html">My Account</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="index.html#services" class="btn-publish">Publish Your Book</a>
+    </div>
+  </header>
+
+  <main class="cart-page">
+    <div class="container">
+
+      <div class="checkout-steps">
+        <div class="checkout-step completed">
+          <span class="step-num"><i class="fa-solid fa-check"></i></span>
+          <span>Cart</span>
+        </div>
+        <div class="checkout-step-divider completed"></div>
+        <div class="checkout-step completed">
+          <span class="step-num"><i class="fa-solid fa-check"></i></span>
+          <span>Delivery Address</span>
+        </div>
+        <div class="checkout-step-divider completed"></div>
+        <div class="checkout-step completed">
+          <span class="step-num"><i class="fa-solid fa-check"></i></span>
+          <span>Order Review</span>
+        </div>
+        <div class="checkout-step-divider completed"></div>
+        <div class="checkout-step active">
+          <span class="step-num">4</span>
+          <span>Payment</span>
+        </div>
+      </div>
+
+      <div class="checkout-layout">
+
+        <div class="checkout-left">
+
+          <div class="payment-options" style="background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:28px;margin-bottom:24px;">
+            <h2 style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--ink-blue);margin-bottom:24px;">Select Payment Method</h2>
+
+            <!-- UPI -->
+            <div class="payment-option" data-method="upi">
+              <label class="payment-option-header">
+                <input type="radio" name="payment-method" value="upi">
+                <i class="fa-solid fa-mobile-screen-button payment-icon"></i>
+                <span class="payment-label">UPI</span>
+              </label>
+              <div class="payment-option-body">
+                <div class="form-group" style="margin-bottom:16px;">
+                  <label style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:6px;display:block;">UPI ID</label>
+                  <input type="text" class="form-control" placeholder="yourname@upi" id="upi-id">
+                </div>
+                <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">Or pay using a UPI app:</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+                  <button class="btn btn-outline upi-app-btn" type="button"><i class="fa-brands fa-google"></i> Google Pay</button>
+                  <button class="btn btn-outline upi-app-btn" type="button"><i class="fa-solid fa-phone"></i> PhonePe</button>
+                  <button class="btn btn-outline upi-app-btn" type="button"><i class="fa-solid fa-wallet"></i> Paytm</button>
+                  <button class="btn btn-outline upi-app-btn" type="button"><i class="fa-solid fa-bolt"></i> BHIM</button>
+                </div>
+                <div class="upi-qr-placeholder" style="width:180px;height:180px;border:2px dashed var(--border-light);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--text-muted);font-size:13px;">
+                  <i class="fa-solid fa-qrcode" style="font-size:48px;color:var(--border-light);"></i>
+                  Scan QR Code
+                </div>
+              </div>
+            </div>
+
+            <!-- Credit Card -->
+            <div class="payment-option" data-method="credit-card">
+              <label class="payment-option-header">
+                <input type="radio" name="payment-method" value="credit-card">
+                <i class="fa-solid fa-credit-card payment-icon"></i>
+                <span class="payment-label">Credit Card</span>
+              </label>
+              <div class="payment-option-body">
+                <div class="form-group" style="margin-bottom:16px;">
+                  <label style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:6px;display:block;">Cardholder Name</label>
+                  <input type="text" class="form-control" placeholder="Name as printed on card" id="cc-name">
+                </div>
+                <div class="form-group" style="margin-bottom:16px;">
+                  <label style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:6px;display:block;">Card Number</label>
+                  <input type="text" class="form-control" placeholder="XXXX XXXX XXXX XXXX" id="cc-number" maxlength="19" inputmode="numeric">
+                </div>
+                <div style="display:flex;gap:16px;">
+                  <div class="form-group" style="margin-bottom:16px;flex:1;">
+                    <label style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:6px;display:block;">Expiry Date</label>
+                    <input type="text" class="form-control" placeholder="MM/YY" id="cc-expiry" maxlength="5" inputmode="numeric">
+                  </div>
+                  <div class="form-group" style="margin-bottom:16px;flex:1;">
+                    <label style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:6px;display:block;">CVV</label>
+                    <input type="password" class="form-control" placeholder="***" id="cc-cvv" maxlength="4" inputmode="numeric">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Debit Card -->
+            <div class="payment-option" data-method="debit-card">
+              <label class="payment-option-header">
+                <input type="radio" name="payment-method" value="debit-card">
+                <i class="fa-solid fa-credit-card payment-icon"></i>
+                <span class="payment-label">Debit Card</span>
+              </label>
+              <div class="payment-option-body">
+                <div class="form-group" style="margin-bottom:16px;">
+                  <label style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:6px;display:block;">Cardholder Name</label>
+                  <input type="text" class="form-control" placeholder="Name as printed on card" id="dc-name">
+                </div>
+                <div class="form-group" style="margin-bottom:16px;">
+                  <label style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:6px;display:block;">Card Number</label>
+                  <input type="text" class="form-control" placeholder="XXXX XXXX XXXX XXXX" id="dc-number" maxlength="19" inputmode="numeric">
+                </div>
+                <div style="display:flex;gap:16px;">
+                  <div class="form-group" style="margin-bottom:16px;flex:1;">
+                    <label style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:6px;display:block;">Expiry Date</label>
+                    <input type="text" class="form-control" placeholder="MM/YY" id="dc-expiry" maxlength="5" inputmode="numeric">
+                  </div>
+                  <div class="form-group" style="margin-bottom:16px;flex:1;">
+                    <label style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:6px;display:block;">CVV</label>
+                    <input type="password" class="form-control" placeholder="***" id="dc-cvv" maxlength="4" inputmode="numeric">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Net Banking -->
+            <div class="payment-option" data-method="net-banking">
+              <label class="payment-option-header">
+                <input type="radio" name="payment-method" value="net-banking">
+                <i class="fa-solid fa-building-columns payment-icon"></i>
+                <span class="payment-label">Net Banking</span>
+              </label>
+              <div class="payment-option-body">
+                <div class="form-group" style="margin-bottom:16px;">
+                  <label style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:6px;display:block;">Select Your Bank</label>
+                  <select class="form-control" id="netbank-bank">
+                    <option value="">Choose a bank</option>
+                    <option value="SBI">State Bank of India</option>
+                    <option value="HDFC">HDFC Bank</option>
+                    <option value="ICICI">ICICI Bank</option>
+                    <option value="Axis">Axis Bank</option>
+                    <option value="Kotak">Kotak Mahindra Bank</option>
+                    <option value="PNB">Punjab National Bank</option>
+                    <option value="BOB">Bank of Baroda</option>
+                    <option value="Canara">Canara Bank</option>
+                    <option value="IDBI">IDBI Bank</option>
+                    <option value="Yes">Yes Bank</option>
+                    <option value="IndusInd">IndusInd Bank</option>
+                    <option value="Federal">Federal Bank</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Digital Wallet -->
+            <div class="payment-option" data-method="wallet">
+              <label class="payment-option-header">
+                <input type="radio" name="payment-method" value="wallet">
+                <i class="fa-solid fa-wallet payment-icon"></i>
+                <span class="payment-label">Digital Wallet</span>
+              </label>
+              <div class="payment-option-body">
+                <div class="form-group" style="margin-bottom:16px;">
+                  <label style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:6px;display:block;">Select Wallet</label>
+                  <select class="form-control" id="wallet-select">
+                    <option value="">Choose a wallet</option>
+                    <option value="Paytm">Paytm</option>
+                    <option value="PhonePe">PhonePe</option>
+                    <option value="Amazon Pay">Amazon Pay</option>
+                    <option value="Mobikwik">Mobikwik</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cash on Delivery -->
+            <div class="payment-option" data-method="cod">
+              <label class="payment-option-header">
+                <input type="radio" name="payment-method" value="cod">
+                <i class="fa-solid fa-truck payment-icon"></i>
+                <span class="payment-label">Cash on Delivery</span>
+              </label>
+              <div class="payment-option-body">
+                <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px;">Pay when your order arrives.</p>
+                <button type="button" class="btn btn-primary" id="cod-place-btn" onclick="placeOrder('cod')">
+                  <i class="fa-solid fa-truck"></i> Place Cash on Delivery Order
+                </button>
+              </div>
+            </div>
+
+            <p style="font-size:12px;color:var(--text-muted);margin-top:20px;text-align:center;">
+              <i class="fa-solid fa-shield-halved" style="color:var(--antique-gold);"></i>
+              Payments are securely processed through an authorized payment provider.
+            </p>
+
+            <button type="button" class="btn btn-primary btn-block btn-lg" style="margin-top:16px;" id="pay-securely-btn" onclick="placeOrder('online')">
+              <i class="fa-solid fa-lock"></i> Pay Securely
+            </button>
+          </div>
+
+        </div>
+
+        <div>
+          <div class="cart-summary" id="order-summary">
+            <h3>Order Summary</h3>
+            <div id="summary-items"></div>
+            <div class="cart-summary-row">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">₹0</span>
+            </div>
+            <div class="cart-summary-row" style="color:var(--success);">
+              <span>Discount</span>
+              <span id="summary-discount">-₹0</span>
+            </div>
+            <div class="cart-summary-row">
+              <span>Delivery</span>
+              <span id="summary-delivery">₹0</span>
+            </div>
+            <div class="cart-summary-row">
+              <span>Taxes (GST)</span>
+              <span id="summary-taxes">₹0</span>
+            </div>
+            <div class="cart-summary-row total">
+              <span>Total</span>
+              <span id="summary-total">₹0</span>
+            </div>
+
+            <div id="delivery-address-display" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-light);"></div>
+
+            <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border-light);">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                <i class="fa-solid fa-shield-halved" style="color:var(--antique-gold);font-size:18px;width:24px;text-align:center;"></i>
+                <span style="font-size:13px;color:var(--text-muted);">Secure Checkout</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                <i class="fa-solid fa-lock" style="color:var(--antique-gold);font-size:18px;width:24px;text-align:center;"></i>
+                <span style="font-size:13px;color:var(--text-muted);">Protected Payment</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <i class="fa-solid fa-headset" style="color:var(--antique-gold);font-size:18px;width:24px;text-align:center;"></i>
+                <span style="font-size:13px;color:var(--text-muted);">Order Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <div class="logo">
+            <div class="logo-icon">TI</div>
+            <div class="logo-text">Twin Ink<small>Publications</small></div>
+          </div>
+          <p>A proudly Indian publishing house dedicated to amplifying meaningful stories across languages and genres.</p>
+          <div class="social-links">
+            <a href="https://instagram.com/twininkpublications" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com/twininkpublications" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://twitter.com/twininkpub" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://linkedin.com/company/twininkpublications" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="bookstore.html">Bookstore</a></li>
+            <li><a href="bookstore.html?sort=newest">New Releases</a></li>
+            <li><a href="bookstore.html?sort=bestselling">Best Sellers</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="cart.html">Your Cart</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="mailto:support@twinink.in">Contact Us</a></li>
+            <li><a href="mailto:support@twinink.in">Shipping &amp; Returns</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Publishing</h4>
+          <ul>
+            <li><a href="index.html#services">Publishing Services</a></li>
+            <li><a href="mailto:publish@twinink.in">Submit Your Manuscript</a></li>
+            <li><a href="index.html#services">Author Guidelines</a></li>
+            <li><a href="mailto:publish@twinink.in">Partner With Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Twin Ink Publications. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/twinink.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof TwinInk === 'undefined') return;
+
+      if (!TwinInk.state.cart || TwinInk.state.cart.length === 0) {
+        window.location.href = 'cart.html';
+        return;
+      }
+
+      TwinInk.init();
+
+      var addressData = null;
+      try {
+        var raw = sessionStorage.getItem('ti_checkout_address');
+        if (raw) addressData = JSON.parse(raw);
+      } catch(e) {}
+
+      renderOrderSummary();
+      renderDeliveryAddress(addressData);
+      initPaymentOptions();
+      initCardFormatting('cc-number', 'cc-expiry');
+      initCardFormatting('dc-number', 'dc-expiry');
+    });
+
+    function renderOrderSummary() {
+      var summaryItemsEl = document.getElementById('summary-items');
+      var html = '';
+
+      TwinInk.state.cart.forEach(function(item) {
+        var book = TwinInk.getBook(item.bookId);
+        if (!book) return;
+        var fmt = book.formats[item.format];
+        if (!fmt) return;
+
+        var formatLabel = item.format.charAt(0).toUpperCase() + item.format.slice(1);
+        var lineTotal = fmt.price * item.qty;
+
+        html += '<div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-light);">';
+        html += '  <div style="width:48px;height:64px;border-radius:4px;background:' + (book.coverColor || '#1B2A4A') + ';flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:8px;padding:4px;text-align:center;font-family:var(--font-display);">' + book.title.substring(0, 20) + '</div>';
+        html += '  <div style="flex:1;min-width:0;">';
+        html += '    <div style="font-size:14px;font-weight:600;color:var(--ink-blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + book.title + '</div>';
+        html += '    <div style="font-size:12px;color:var(--text-muted);">' + formatLabel + ' &times; ' + item.qty + '</div>';
+        html += '  </div>';
+        html += '  <div style="font-size:14px;font-weight:600;white-space:nowrap;">' + TwinInk.formatPrice(lineTotal) + '</div>';
+        html += '</div>';
+      });
+
+      summaryItemsEl.innerHTML = html;
+
+      var subtotal = TwinInk.getCartTotal();
+      var mrp = TwinInk.getCartMRP();
+      var discount = mrp - subtotal;
+      var delivery = subtotal >= 499 ? 0 : 49;
+      var taxes = Math.round(subtotal * 0.05);
+      var total = subtotal - discount + delivery + taxes;
+
+      document.getElementById('summary-subtotal').textContent = TwinInk.formatPrice(subtotal);
+      document.getElementById('summary-discount').textContent = '-' + TwinInk.formatPrice(discount);
+      document.getElementById('summary-discount').style.color = discount > 0 ? 'var(--success)' : 'var(--text-muted)';
+      document.getElementById('summary-delivery').textContent = delivery === 0 ? 'FREE' : TwinInk.formatPrice(delivery);
+      document.getElementById('summary-delivery').style.color = delivery === 0 ? 'var(--success)' : '';
+      document.getElementById('summary-taxes').textContent = TwinInk.formatPrice(taxes);
+      document.getElementById('summary-total').textContent = TwinInk.formatPrice(total);
+    }
+
+    function renderDeliveryAddress(addr) {
+      var container = document.getElementById('delivery-address-display');
+      if (!addr) {
+        container.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">No delivery address selected. <a href="checkout.html" style="color:var(--antique-gold);">Go back</a></p>';
+        return;
+      }
+      var parts = [];
+      if (addr.house) parts.push(addr.house);
+      if (addr.street) parts.push(addr.street);
+      if (addr.landmark) parts.push('Landmark: ' + addr.landmark);
+      parts.push(addr.city + (addr.district ? ', ' + addr.district : ''));
+      parts.push(addr.state);
+      parts.push('PIN: ' + addr.pincode);
+      parts.push('India');
+
+      var html = '<p style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:4px;"><i class="fa-solid fa-location-dot" style="color:var(--antique-gold);margin-right:6px;"></i>Deliver to:</p>';
+      html += '<p style="font-size:13px;color:var(--text-muted);line-height:1.6;">';
+      html += '<strong>' + (addr.fullName || '') + '</strong> — ' + (addr.mobile || '') + '<br>';
+      html += parts.join(', ');
+      html += '</p>';
+      container.innerHTML = html;
+    }
+
+    function initPaymentOptions() {
+      var headers = document.querySelectorAll('.payment-option-header');
+      headers.forEach(function(header) {
+        header.addEventListener('click', function() {
+          var option = header.closest('.payment-option');
+          var radio = header.querySelector('input[type="radio"]');
+          radio.checked = true;
+
+          document.querySelectorAll('.payment-option').forEach(function(opt) {
+            opt.classList.remove('active');
+          });
+          option.classList.add('active');
+        });
+      });
+    }
+
+    function initCardFormatting(numberId, expiryId) {
+      var numberInput = document.getElementById(numberId);
+      var expiryInput = document.getElementById(expiryId);
+
+      if (numberInput) {
+        numberInput.addEventListener('input', function(e) {
+          var value = e.target.value.replace(/\D/g, '').substring(0, 16);
+          var formatted = value.replace(/(.{4})/g, '$1 ').trim();
+          e.target.value = formatted;
+        });
+      }
+
+      if (expiryInput) {
+        expiryInput.addEventListener('input', function(e) {
+          var value = e.target.value.replace(/\D/g, '').substring(0, 4);
+          if (value.length >= 2) {
+            value = value.substring(0, 2) + '/' + value.substring(2);
+          }
+          e.target.value = value;
+        });
+      }
+    }
+
+    function placeOrder(type) {
+      if (!TwinInk.state.cart || TwinInk.state.cart.length === 0) {
+        TwinInk.showToast('Your cart is empty');
+        return;
+      }
+
+      var selectedMethod = document.querySelector('input[name="payment-method"]:checked');
+      var method = type === 'cod' ? 'cod' : (selectedMethod ? selectedMethod.value : '');
+
+      if (!method) {
+        TwinInk.showToast('Please select a payment method');
+        return;
+      }
+
+      if (method === 'cod' && type !== 'cod') {
+        method = 'cod';
+      }
+
+      var address = null;
+      try {
+        var raw = sessionStorage.getItem('ti_checkout_address');
+        if (raw) address = JSON.parse(raw);
+      } catch(e) {}
+
+      var subtotal = TwinInk.getCartTotal();
+      var mrp = TwinInk.getCartMRP();
+      var discount = mrp - subtotal;
+      var delivery = subtotal >= 499 ? 0 : 49;
+      var taxes = Math.round(subtotal * 0.05);
+      var total = subtotal - discount + delivery + taxes;
+
+      var paymentLabels = {
+        'upi': 'UPI',
+        'credit-card': 'Credit Card',
+        'debit-card': 'Debit Card',
+        'net-banking': 'Net Banking',
+        'wallet': 'Digital Wallet',
+        'cod': 'Cash on Delivery'
+      };
+
+      var order = {
+        id: 'TI-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase(),
+        items: TwinInk.state.cart.map(function(item) {
+          var book = TwinInk.getBook(item.bookId);
+          var fmt = book ? book.formats[item.format] : null;
+          return {
+            bookId: item.bookId,
+            title: book ? book.title : '',
+            author: book ? book.author : '',
+            format: item.format,
+            qty: item.qty,
+            price: fmt ? fmt.price : 0,
+            mrp: fmt ? fmt.mrp : 0
+          };
+        }),
+        address: address,
+        payment: {
+          method: method,
+          label: paymentLabels[method] || method
+        },
+        subtotal: subtotal,
+        discount: discount,
+        delivery: delivery,
+        taxes: taxes,
+        total: total,
+        status: method === 'cod' ? 'confirmed' : 'confirmed',
+        paymentStatus: method === 'cod' ? 'pending' : 'paid',
+        createdAt: new Date().toISOString()
+      };
+
+      TwinInk.state.orders.push(order);
+      TwinInk.state.cart = [];
+      TwinInk.save();
+
+      sessionStorage.setItem('ti_last_order', JSON.stringify(order));
+      sessionStorage.removeItem('ti_checkout_address');
+      sessionStorage.removeItem('ti_checkout_total');
+
+      window.location.href = 'confirmation.html';
+    }
+  </script>
+</body>
+</html>

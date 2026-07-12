@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Books | Twin Ink Publications</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/twinink.css">
+</head>
+<body>
+
+<div class="announcement-bar">
+    Free delivery on selected orders | Discover stories proudly published by <span>Twin Ink Publications</span>.
+</div>
+
+<header class="sticky-header">
+    <div class="header-container">
+        <div class="logo">
+            <a href="index.html" class="logo"><div class="logo-icon">TI</div><div class="logo-text">Twin Ink<small>Publications</small></div></a>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search books, authors, genres...">
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="bookstore.html" class="active">All Books</a></li>
+                <li><a href="bookstore.html">Authors</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="account.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn wishlist-btn" aria-label="Wishlist"><i class="fas fa-heart"></i><span class="badge">0</span></button>
+            <button class="icon-btn cart-btn" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="badge">0</span></button>
+            <button class="icon-btn account-btn" aria-label="Account"><i class="fas fa-user"></i></button>
+        </div>
+        <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<div class="mobile-header">
+    <div class="mobile-header-container">
+        <button class="mobile-hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <a href="index.html" class="mobile-logo"><div class="logo"><div class="logo-icon">TI</div><div class="logo-text">Twin Ink<small>Publications</small></div></div></a>
+        <div class="mobile-actions">
+            <button class="icon-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+            <button class="icon-btn cart-btn" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="badge">0</span></button>
+        </div>
+    </div>
+</div>
+
+<nav class="mobile-nav-drawer">
+    <div class="mobile-nav-overlay"></div>
+    <div class="mobile-nav-panel">
+        <button class="mobile-nav-close"><i class="fas fa-times"></i></button>
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="bookstore.html" class="active">All Books</a>
+            <a href="bookstore.html">Authors</a>
+            <a href="index.html#about">About</a>
+            <a href="account.html">Contact</a>
+        </div>
+        <div class="mobile-nav-footer">
+            <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+            <a href="account.html"><i class="fas fa-user"></i> My Account</a>
+        </div>
+    </div>
+</nav>
+
+<main class="bookstore-main">
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Explore Our Bookstore</h1>
+            <p class="page-subtitle">Discover meaningful books proudly published by Twin Ink Publications</p>
+            <div class="book-count-display"><span id="total-book-count">0</span> Books Found</div>
+        </div>
+    </section>
+
+    <section class="category-pills-section">
+        <div class="container">
+            <div class="category-pills" id="category-pills">
+                <button class="pill active" data-category="all">All Books</button>
+                <button class="pill" data-category="new-releases">New Releases</button>
+                <button class="pill" data-category="best-sellers">Best Sellers</button>
+                <button class="pill" data-category="hindi">Hindi Books</button>
+                <button class="pill" data-category="english">English Books</button>
+                <button class="pill" data-category="poetry">Poetry</button>
+                <button class="pill" data-category="memoirs">Memoirs</button>
+                <button class="pill" data-category="anthologies">Anthologies</button>
+                <button class="pill" data-category="women-empowerment">Women Empowerment</button>
+                <button class="pill" data-category="short-stories">Short Stories</button>
+                <button class="pill" data-category="emotional-fiction">Emotional Fiction</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="listing-section">
+        <div class="container">
+            <div class="listing-layout">
+
+                <button class="mobile-filter-btn" id="mobile-filter-btn">
+                    <i class="fas fa-sliders-h"></i> Filters
+                </button>
+
+                <aside class="filter-sidebar" id="filter-sidebar">
+                    <div class="filter-header">
+                        <h3><i class="fas fa-filter"></i> Filters</h3>
+                        <button class="filter-close-btn" id="filter-close-btn"><i class="fas fa-times"></i></button>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Genre</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox"><input type="checkbox" name="genre" value="poetry"> <span>Poetry</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" name="genre" value="memoir"> <span>Memoir</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" name="genre" value="anthology"> <span>Anthology</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" name="genre" value="fiction"> <span>Fiction</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" name="genre" value="emotional-fiction"> <span>Emotional Fiction</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" name="genre" value="short-stories"> <span>Short Stories</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" name="genre" value="women-empowerment"> <span>Women Empowerment</span></label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Language</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox"><input type="checkbox" name="lang" value="english"> <span>English</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" name="lang" value="hindi"> <span>Hindi</span></label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Format</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox"><input type="checkbox" name="format" value="paperback"> <span>Paperback</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" name="format" value="hardcover"> <span>Hardcover</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" name="format" value="ebook"> <span>E-book</span></label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Price Range</h4>
+                        <div class="price-range-inputs">
+                            <div class="price-input-group">
+                                <label for="price-min">Min (&#8377;)</label>
+                                <input type="number" id="price-min" placeholder="0" min="0">
+                            </div>
+                            <span class="price-separator">&mdash;</span>
+                            <div class="price-input-group">
+                                <label for="price-max">Max (&#8377;)</label>
+                                <input type="number" id="price-max" placeholder="2000" min="0">
+                            </div>
+                        </div>
+                        <button class="apply-price-btn" id="apply-price-btn">Apply</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Reader Rating</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox"><input type="radio" name="rating" value="4"> <span>4+ Stars <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span></label>
+                            <label class="filter-checkbox"><input type="radio" name="rating" value="3"> <span>3+ Stars <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span></label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Availability</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox"><input type="checkbox" name="instock" value="true"> <span>In Stock Only</span></label>
+                        </div>
+                    </div>
+
+                    <button class="clear-filters-btn" id="clear-filters-btn"><i class="fas fa-times-circle"></i> Clear All Filters</button>
+                </aside>
+
+                <div class="filter-drawer" id="filter-drawer">
+                    <div class="filter-drawer-overlay" id="filter-drawer-overlay"></div>
+                    <div class="filter-drawer-panel">
+                        <div class="filter-drawer-header">
+                            <h3>Filters</h3>
+                            <button class="filter-drawer-close" id="filter-drawer-close"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="filter-drawer-body" id="filter-drawer-body"></div>
+                        <div class="filter-drawer-footer">
+                            <button class="filter-reset-btn" id="filter-drawer-reset">Reset</button>
+                            <button class="filter-apply-btn" id="filter-drawer-apply">Show Results</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-area">
+                    <div class="listing-header">
+                        <div class="listing-count">
+                            Showing <strong id="showing-count">0</strong> of <strong id="filter-count">0</strong> books
+                        </div>
+                        <div class="sort-dropdown">
+                            <label for="sort-select">Sort by:</label>
+                            <select id="sort-select">
+                                <option value="featured">Featured</option>
+                                <option value="newest">Newest First</option>
+                                <option value="best-selling">Best Selling</option>
+                                <option value="highest-rated">Highest Rated</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="product-grid" id="product-grid"></div>
+
+                    <div class="no-results" id="no-results" style="display:none">
+                        <i class="fas fa-search"></i>
+                        <h3>No books found</h3>
+                        <p>Try adjusting your filters or search terms.</p>
+                        <button class="btn" id="no-results-clear">Clear All Filters</button>
+                    </div>
+
+                    <div class="pagination" id="pagination"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom:16px"><div class="logo-icon">TI</div><div class="logo-text" style="color:#fff">Twin Ink<small style="color:var(--antique-gold-light)">Publications</small></div></div>
+                <p>Empowering voices through meaningful literature. Proudly publishing stories that matter.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="bookstore.html">All Books</a></li>
+                    <li><a href="bookstore.html">Our Authors</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="account.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="bookstore.html?genre=poetry">Poetry</a></li>
+                    <li><a href="bookstore.html?genre=memoir">Memoirs</a></li>
+                    <li><a href="bookstore.html?genre=anthology">Anthologies</a></li>
+                    <li><a href="bookstore.html?genre=fiction">Fiction</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-envelope"></i> hello@twinink.com</li>
+                    <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                    <li><i class="fas fa-map-marker-alt"></i> New Delhi, India</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Twin Ink Publications. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/twinink.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    if (typeof TwinInk !== 'undefined' && typeof TwinInk.init === 'function') {
+        TwinInk.init();
+    }
+
+    var ITEMS_PER_PAGE = 12;
+    var currentPage = 1;
+    var filteredBooks = [];
+
+    var activeFilters = {
+        sort: 'featured',
+        genre: [],
+        lang: [],
+        format: [],
+        priceMin: null,
+        priceMax: null,
+        rating: null,
+        instock: false,
+        category: 'all',
+        search: ''
+    };
+
+    var grid = document.getElementById('product-grid');
+    var paginationEl = document.getElementById('pagination');
+    var totalBookCount = document.getElementById('total-book-count');
+    var showingCount = document.getElementById('showing-count');
+    var filterCount = document.getElementById('filter-count');
+    var noResults = document.getElementById('no-results');
+    var sortSelect = document.getElementById('sort-select');
+
+    function parseURLParams() {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('sort')) {
+            activeFilters.sort = params.get('sort');
+            sortSelect.value = activeFilters.sort;
+        }
+        if (params.get('genre')) {
+            activeFilters.genre = params.get('genre').split(',');
+            setCheckboxes('genre', activeFilters.genre);
+        }
+        if (params.get('lang')) {
+            activeFilters.lang = params.get('lang').split(',');
+            setCheckboxes('lang', activeFilters.lang);
+        }
+        if (params.get('format')) {
+            activeFilters.format = params.get('format').split(',');
+            setCheckboxes('format', activeFilters.format);
+        }
+        if (params.get('priceMin')) {
+            activeFilters.priceMin = parseInt(params.get('priceMin'));
+            document.getElementById('price-min').value = activeFilters.priceMin;
+        }
+        if (params.get('priceMax')) {
+            activeFilters.priceMax = parseInt(params.get('priceMax'));
+            document.getElementById('price-max').value = activeFilters.priceMax;
+        }
+        if (params.get('rating')) {
+            activeFilters.rating = parseInt(params.get('rating'));
+            var radio = document.querySelector('input[name="rating"][value="' + activeFilters.rating + '"]');
+            if (radio) radio.checked = true;
+        }
+        if (params.get('instock') === 'true') {
+            activeFilters.instock = true;
+            var instockCb = document.querySelector('input[name="instock"][value="true"]');
+            if (instockCb) instockCb.checked = true;
+        }
+        if (params.get('category')) {
+            activeFilters.category = params.get('category');
+            setActivePill(activeFilters.category);
+        }
+        if (params.get('q')) {
+            activeFilters.search = params.get('q');
+            document.getElementById('search-input').value = activeFilters.search;
+        }
+    }
+
+    function setCheckboxes(name, values) {
+        var cbs = document.querySelectorAll('input[name="' + name + '"]');
+        for (var i = 0; i < cbs.length; i++) {
+            cbs[i].checked = values.indexOf(cbs[i].value) !== -1;
+        }
+    }
+
+    function setActivePill(category) {
+        var pills = document.querySelectorAll('.pill');
+        for (var i = 0; i < pills.length; i++) {
+            pills[i].classList.remove('active');
+        }
+        var target = document.querySelector('.pill[data-category="' + category + '"]');
+        if (target) target.classList.add('active');
+    }
+
+    function getAllBooks() {
+        if (typeof TwinInk !== 'undefined' && typeof TwinInk.filterBooks === 'function') {
+            return TwinInk.filterBooks({});
+        }
+        return [];
+    }
+
+    function matchesCategory(book, category) {
+        if (category === 'all') return true;
+        var bookGenre = (book.genre || '').toLowerCase().replace(/\s+/g, '-');
+        var bookLang = (book.language || '').toLowerCase();
+        if (category === 'poetry') return bookGenre.indexOf('poetry') !== -1;
+        if (category === 'memoirs') return bookGenre.indexOf('memoir') !== -1;
+        if (category === 'anthologies') return bookGenre.indexOf('anthology') !== -1;
+        if (category === 'hindi') return bookLang === 'hindi';
+        if (category === 'english') return bookLang === 'english';
+        if (category === 'short-stories') return bookGenre.indexOf('short-stories') !== -1 || bookGenre.indexOf('short stories') !== -1;
+        if (category === 'women-empowerment') return bookGenre.indexOf('women') !== -1 || bookGenre.indexOf('empowerment') !== -1;
+        if (category === 'emotional-fiction') return bookGenre.indexOf('emotional') !== -1;
+        if (category === 'new-releases') return book.isNew || book.isNewRelease;
+        if (category === 'best-sellers') return book.isBestSeller;
+        return true;
+    }
+
+    function applyFilters() {
+        var books = getAllBooks();
+        filteredBooks = books.filter(function(b) {
+            if (!matchesCategory(b, activeFilters.category)) return false;
+
+            if (activeFilters.genre.length > 0) {
+                var bookGenre = (b.genre || '').toLowerCase();
+                var matched = false;
+                for (var g = 0; g < activeFilters.genre.length; g++) {
+                    if (bookGenre.indexOf(activeFilters.genre[g]) !== -1) { matched = true; break; }
+                }
+                if (!matched) return false;
+            }
+
+            if (activeFilters.lang.length > 0) {
+                var bookLang = (b.language || '').toLowerCase();
+                if (activeFilters.lang.indexOf(bookLang) === -1) return false;
+            }
+
+            if (activeFilters.format.length > 0) {
+                var bookFormat = (b.format || '').toLowerCase();
+                if (activeFilters.format.indexOf(bookFormat) === -1) return false;
+            }
+
+            if (activeFilters.priceMin !== null) {
+                var price = parseFloat(b.price) || 0;
+                if (price < activeFilters.priceMin) return false;
+            }
+            if (activeFilters.priceMax !== null) {
+                var price = parseFloat(b.price) || 0;
+                if (price > activeFilters.priceMax) return false;
+            }
+
+            if (activeFilters.rating !== null) {
+                var rating = parseFloat(b.rating) || 0;
+                if (rating < activeFilters.rating) return false;
+            }
+
+            if (activeFilters.instock) {
+                if (b.inStock === false || b.stock === 0 || b.availability === 'out-of-stock') return false;
+            }
+
+            if (activeFilters.search) {
+                var q = activeFilters.search.toLowerCase();
+                var haystack = ((b.title || '') + ' ' + (b.author || '') + ' ' + (b.genre || '') + ' ' + (b.description || '')).toLowerCase();
+                if (haystack.indexOf(q) === -1) return false;
+            }
+
+            return true;
+        });
+
+        sortBooks();
+        currentPage = 1;
+        renderProducts();
+        renderPagination();
+        updateCounts();
+    }
+
+    function sortBooks() {
+        var sort = activeFilters.sort;
+        filteredBooks.sort(function(a, b) {
+            if (sort === 'newest') {
+                return (b.publishDate || b.date || '').localeCompare(a.publishDate || a.date || '');
+            }
+            if (sort === 'best-selling') {
+                return (b.sales || b.sold || 0) - (a.sales || a.sold || 0);
+            }
+            if (sort === 'highest-rated') {
+                return (b.rating || 0) - (a.rating || 0);
+            }
+            if (sort === 'price-low') {
+                return (parseFloat(a.price) || 0) - (parseFloat(b.price) || 0);
+            }
+            if (sort === 'price-high') {
+                return (parseFloat(b.price) || 0) - (parseFloat(a.price) || 0);
+            }
+            return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+        });
+    }
+
+    function renderProducts() {
+        var allBooks = getAllBooks();
+        totalBookCount.textContent = allBooks.length;
+        var start = (currentPage - 1) * ITEMS_PER_PAGE;
+        var end = start + ITEMS_PER_PAGE;
+        var pageBooks = filteredBooks.slice(start, end);
+
+        if (filteredBooks.length === 0) {
+            grid.style.display = 'none';
+            noResults.style.display = '';
+            paginationEl.style.display = 'none';
+            return;
+        }
+
+        grid.style.display = '';
+        noResults.style.display = 'none';
+        paginationEl.style.display = '';
+
+        var html = '';
+        for (var i = 0; i < pageBooks.length; i++) {
+            var b = pageBooks[i];
+            var coverImg = b.cover || b.image || b.thumbnail || '';
+            var price = parseFloat(b.price) || 0;
+            var oldPrice = b.originalPrice || b.oldPrice;
+            var rating = parseFloat(b.rating) || 0;
+            var fullStars = Math.floor(rating);
+            var starsHtml = '';
+            for (var s = 0; s < 5; s++) {
+                starsHtml += s < fullStars ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+            }
+            var badgeHtml = '';
+            if (b.isNew || b.isNewRelease) badgeHtml = '<span class="book-badge new">New</span>';
+            else if (b.isBestSeller) badgeHtml = '<span class="book-badge bestseller">Best Seller</span>';
+
+            html += '<div class="product-card" data-id="' + (b.id || '') + '">';
+            html += '<div class="product-image">';
+            html += badgeHtml;
+            html += '<a href="book.html?id=' + (b.id || '') + '"><img src="' + coverImg + '" alt="' + (b.title || 'Book') + '" loading="lazy"></a>';
+            html += '<div class="product-actions">';
+            html += '<button class="action-btn wishlist-action" data-id="' + (b.id || '') + '" aria-label="Add to Wishlist"><i class="fas fa-heart"></i></button>';
+            html += '<button class="action-btn quick-view" data-id="' + (b.id || '') + '" aria-label="Quick View"><i class="fas fa-eye"></i></button>';
+            html += '</div>';
+            html += '</div>';
+            html += '<div class="product-info">';
+            html += '<p class="product-author">' + (b.author || 'Twin Ink Publications') + '</p>';
+            html += '<h3 class="product-title"><a href="book.html?id=' + (b.id || '') + '">' + (b.title || 'Untitled') + '</a></h3>';
+            html += '<div class="product-rating">' + starsHtml + ' <span class="rating-count">(' + (b.reviews || b.reviewCount || 0) + ')</span></div>';
+            html += '<div class="product-price">';
+            html += '<span class="current-price">&#8377;' + price.toFixed(2) + '</span>';
+            if (oldPrice && parseFloat(oldPrice) > price) {
+                html += ' <span class="original-price">&#8377;' + parseFloat(oldPrice).toFixed(2) + '</span>';
+            }
+            html += '</div>';
+            html += '<button class="btn add-to-cart-btn" data-id="' + (b.id || '') + '">Add to Cart</button>';
+            html += '</div>';
+            html += '</div>';
+        }
+
+        grid.innerHTML = html;
+        bindProductEvents();
+    }
+
+    function bindProductEvents() {
+        var cartBtns = grid.querySelectorAll('.add-to-cart-btn');
+        for (var i = 0; i < cartBtns.length; i++) {
+            cartBtns[i].addEventListener('click', function() {
+                var id = this.getAttribute('data-id');
+                if (typeof TwinInk !== 'undefined' && typeof TwinInk.addToCart === 'function') {
+                    TwinInk.addToCart(id);
+                }
+            });
+        }
+        var wishBtns = grid.querySelectorAll('.wishlist-action');
+        for (var j = 0; j < wishBtns.length; j++) {
+            wishBtns[j].addEventListener('click', function() {
+                var id = this.getAttribute('data-id');
+                if (typeof TwinInk !== 'undefined' && typeof TwinInk.toggleWishlist === 'function') {
+                    TwinInk.toggleWishlist(id);
+                }
+            });
+        }
+    }
+
+    function renderPagination() {
+        var totalPages = Math.ceil(filteredBooks.length / ITEMS_PER_PAGE);
+        if (totalPages <= 1) {
+            paginationEl.innerHTML = '';
+            return;
+        }
+        var html = '';
+        html += '<button class="page-btn prev-btn" ' + (currentPage === 1 ? 'disabled' : '') + '><i class="fas fa-chevron-left"></i></button>';
+
+        var startPage = Math.max(1, currentPage - 2);
+        var endPage = Math.min(totalPages, startPage + 4);
+        startPage = Math.max(1, endPage - 4);
+
+        if (startPage > 1) {
+            html += '<button class="page-btn" data-page="1">1</button>';
+            if (startPage > 2) html += '<span class="page-dots">...</span>';
+        }
+        for (var p = startPage; p <= endPage; p++) {
+            html += '<button class="page-btn ' + (p === currentPage ? 'active' : '') + '" data-page="' + p + '">' + p + '</button>';
+        }
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) html += '<span class="page-dots">...</span>';
+            html += '<button class="page-btn" data-page="' + totalPages + '">' + totalPages + '</button>';
+        }
+
+        html += '<button class="page-btn next-btn" ' + (currentPage === totalPages ? 'disabled' : '') + '><i class="fas fa-chevron-right"></i></button>';
+        paginationEl.innerHTML = html;
+
+        var pageBtns = paginationEl.querySelectorAll('.page-btn');
+        for (var i = 0; i < pageBtns.length; i++) {
+            pageBtns[i].addEventListener('click', function() {
+                if (this.classList.contains('prev-btn')) {
+                    if (currentPage > 1) { currentPage--; renderProducts(); renderPagination(); window.scrollTo(0, 0); }
+                } else if (this.classList.contains('next-btn')) {
+                    var tp = Math.ceil(filteredBooks.length / ITEMS_PER_PAGE);
+                    if (currentPage < tp) { currentPage++; renderProducts(); renderPagination(); window.scrollTo(0, 0); }
+                } else {
+                    var pg = parseInt(this.getAttribute('data-page'));
+                    if (pg) { currentPage = pg; renderProducts(); renderPagination(); window.scrollTo(0, 0); }
+                }
+            });
+        }
+    }
+
+    function updateCounts() {
+        var allBooks = getAllBooks();
+        totalBookCount.textContent = allBooks.length;
+        showingCount.textContent = filteredBooks.length;
+        filterCount.textContent = filteredBooks.length;
+    }
+
+    function readFiltersFromUI() {
+        activeFilters.genre = [];
+        activeFilters.lang = [];
+        activeFilters.format = [];
+        activeFilters.rating = null;
+        activeFilters.instock = false;
+        activeFilters.priceMin = null;
+        activeFilters.priceMax = null;
+
+        var genreCbs = document.querySelectorAll('input[name="genre"]:checked');
+        for (var i = 0; i < genreCbs.length; i++) activeFilters.genre.push(genreCbs[i].value);
+
+        var langCbs = document.querySelectorAll('input[name="lang"]:checked');
+        for (var j = 0; j < langCbs.length; j++) activeFilters.lang.push(langCbs[j].value);
+
+        var formatCbs = document.querySelectorAll('input[name="format"]:checked');
+        for (var k = 0; k < formatCbs.length; k++) activeFilters.format.push(formatCbs[k].value);
+
+        var ratingRadio = document.querySelector('input[name="rating"]:checked');
+        if (ratingRadio) activeFilters.rating = parseInt(ratingRadio.value);
+
+        var instockCb = document.querySelector('input[name="instock"]:checked');
+        if (instockCb) activeFilters.instock = true;
+
+        var minInput = document.getElementById('price-min');
+        var maxInput = document.getElementById('price-max');
+        if (minInput && minInput.value !== '') activeFilters.priceMin = parseInt(minInput.value);
+        if (maxInput && maxInput.value !== '') activeFilters.priceMax = parseInt(maxInput.value);
+    }
+
+    // Category pill clicks
+    var pills = document.querySelectorAll('.pill');
+    for (var pi = 0; pi < pills.length; pi++) {
+        pills[pi].addEventListener('click', function() {
+            for (var x = 0; x < pills.length; x++) pills[x].classList.remove('active');
+            this.classList.add('active');
+            activeFilters.category = this.getAttribute('data-category');
+            applyFilters();
+        });
+    }
+
+    // Sort dropdown
+    sortSelect.addEventListener('change', function() {
+        activeFilters.sort = this.value;
+        sortBooks();
+        currentPage = 1;
+        renderProducts();
+        renderPagination();
+    });
+
+    // Filter checkboxes - all change events
+    var filterInputs = document.querySelectorAll('.filter-sidebar input[type="checkbox"], .filter-sidebar input[type="radio"]');
+    for (var fi = 0; fi < filterInputs.length; fi++) {
+        filterInputs[fi].addEventListener('change', function() {
+            readFiltersFromUI();
+            applyFilters();
+        });
+    }
+
+    // Price apply button
+    document.getElementById('apply-price-btn').addEventListener('click', function() {
+        readFiltersFromUI();
+        applyFilters();
+    });
+
+    // Clear all filters
+    function clearAllFilters() {
+        activeFilters = {
+            sort: 'featured',
+            genre: [],
+            lang: [],
+            format: [],
+            priceMin: null,
+            priceMax: null,
+            rating: null,
+            instock: false,
+            category: 'all',
+            search: ''
+        };
+        var cbs = document.querySelectorAll('.filter-sidebar input[type="checkbox"]');
+        for (var c = 0; c < cbs.length; c++) cbs[c].checked = false;
+        var radios = document.querySelectorAll('.filter-sidebar input[type="radio"]');
+        for (var r = 0; r < radios.length; r++) radios[r].checked = false;
+        document.getElementById('price-min').value = '';
+        document.getElementById('price-max').value = '';
+        sortSelect.value = 'featured';
+        setActivePill('all');
+        applyFilters();
+    }
+
+    document.getElementById('clear-filters-btn').addEventListener('click', clearAllFilters);
+    document.getElementById('no-results-clear').addEventListener('click', clearAllFilters);
+
+    // Search
+    var searchInput = document.getElementById('search-input');
+    var searchBtn = document.querySelector('.search-btn');
+    function doSearch() {
+        activeFilters.search = searchInput.value.trim();
+        applyFilters();
+    }
+    searchBtn.addEventListener('click', doSearch);
+    searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') doSearch();
+    });
+
+    // Mobile filter drawer
+    var filterDrawer = document.getElementById('filter-drawer');
+    var filterDrawerBody = document.getElementById('filter-drawer-body');
+    var sidebar = document.getElementById('filter-sidebar');
+
+    function cloneFiltersToDrawer() {
+        var filterGroups = sidebar.querySelectorAll('.filter-group');
+        filterDrawerBody.innerHTML = '';
+        for (var i = 0; i < filterGroups.length; i++) {
+            filterDrawerBody.appendChild(filterGroups[i].cloneNode(true));
+        }
+        var drawerInputs = filterDrawerBody.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+        for (var j = 0; j < drawerInputs.length; j++) {
+            drawerInputs[j].addEventListener('change', function() {
+                var name = this.getAttribute('name');
+                var value = this.getAttribute('value');
+                var type = this.getAttribute('type');
+                var sidebarInput;
+                if (type === 'radio') {
+                    sidebarInput = sidebar.querySelector('input[name="' + name + '"][value="' + value + '"]');
+                } else {
+                    sidebarInput = sidebar.querySelector('input[name="' + name + '"][value="' + value + '"]');
+                }
+                if (sidebarInput) sidebarInput.checked = this.checked;
+            });
+        }
+    }
+
+    function openDrawer() {
+        cloneFiltersToDrawer();
+        syncSidebarToDrawer();
+        filterDrawer.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+        filterDrawer.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function syncSidebarToDrawer() {
+        var sidebarInputs = sidebar.querySelectorAll('input');
+        var drawerInputs = filterDrawerBody.querySelectorAll('input');
+        for (var i = 0; i < sidebarInputs.length; i++) {
+            if (drawerInputs[i]) drawerInputs[i].checked = sidebarInputs[i].checked;
+        }
+    }
+
+    function syncDrawerToSidebar() {
+        var drawerInputs = filterDrawerBody.querySelectorAll('input');
+        var sidebarInputs = sidebar.querySelectorAll('input');
+        for (var i = 0; i < drawerInputs.length; i++) {
+            if (sidebarInputs[i]) sidebarInputs[i].checked = drawerInputs[i].checked;
+        }
+    }
+
+    document.getElementById('mobile-filter-btn').addEventListener('click', openDrawer);
+    document.getElementById('filter-drawer-close').addEventListener('click', closeDrawer);
+    document.getElementById('filter-drawer-overlay').addEventListener('click', closeDrawer);
+
+    document.getElementById('filter-drawer-apply').addEventListener('click', function() {
+        syncDrawerToSidebar();
+        readFiltersFromUI();
+        applyFilters();
+        closeDrawer();
+    });
+
+    document.getElementById('filter-drawer-reset').addEventListener('click', function() {
+        var drawerInputs = filterDrawerBody.querySelectorAll('input');
+        for (var i = 0; i < drawerInputs.length; i++) {
+            if (drawerInputs[i].type === 'checkbox') drawerInputs[i].checked = false;
+            if (drawerInputs[i].type === 'radio') drawerInputs[i].checked = false;
+        }
+    });
+
+    // Parse URL and initialize
+    parseURLParams();
+    applyFilters();
+});
+</script>
+</body>
+</html>
